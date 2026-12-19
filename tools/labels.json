@@ -1,0 +1,319 @@
+{
+  "_about": "The keys for every heading, fixed sentence, mark and phrase that the learner sees or writes. 'ja' is the form the rules (CLAUDE.md and the skills) quote in 「 」 and the default; 'en' says what the key means and is the English form. The learner's own forms are in learner/labels.json, written in the starting dialogue (skill: setup) in the learner's language, whatever it is. Tools read the learner's form, the ja form and the en form, and write the learner's form (tools/labels.py). Marks inside the files under prep/ and logs/ are the tools' own file format and are not keys here: they stay as the rules quote them in every language.",
+  "delivered": {
+    "answer_check": {
+      "ja": "答え合わせ",
+      "en": "Answer check"
+    },
+    "next_question": {
+      "ja": "次の問題",
+      "en": "Next question"
+    },
+    "section": {
+      "ja": "節<n>　<節の題>",
+      "en": "Section <n>: <section title>"
+    },
+    "sub_question": {
+      "ja": "小問<n>",
+      "en": "Question <n>"
+    },
+    "warm_up": {
+      "ja": "前置き<n>",
+      "en": "Warm-up <n>"
+    },
+    "cross_theme_question": {
+      "ja": "テーマをまたぐ一問",
+      "en": "A question across themes"
+    },
+    "correct": {
+      "ja": "正解です",
+      "en": "Correct"
+    },
+    "miss": {
+      "ja": "外れです",
+      "en": "Not quite"
+    },
+    "snag": {
+      "ja": "今日の引っかかり",
+      "en": "Something to chew on"
+    },
+    "references": {
+      "ja": "参考文献",
+      "en": "References"
+    },
+    "lesson_heading": {
+      "ja": "テーマ名　第n回　回のタイトル",
+      "en": "<theme name>, lesson <n>: <lesson title>"
+    },
+    "review_period_line": {
+      "ja": "いまは復習の期間です。終えるときは、復習の期間を終える、と言ってください",
+      "en": "This is a review period. To end it, say: end the review period"
+    },
+    "review_count": {
+      "ja": "今日の復習の分は n 件です",
+      "en": "n items are due for review today"
+    },
+    "done_for_today": {
+      "ja": "今日の分はここまでです",
+      "en": "That is all for today"
+    },
+    "answer_by_number": {
+      "ja": "番号で答えてください",
+      "en": "Answer with the number"
+    },
+    "no_figure_tool": {
+      "ja": "図を画面に出す道具が無かった",
+      "en": "There was no tool for showing figures"
+    },
+    "trial_run": {
+      "ja": "試し実行",
+      "en": "Trial run"
+    }
+  },
+  "note": {
+    "main_points": {
+      "ja": "本編の要点",
+      "en": "Main points"
+    },
+    "dialogue_points": {
+      "ja": "対話で出た論点",
+      "en": "Points raised in the dialogue"
+    },
+    "concept_table": {
+      "ja": "概念表",
+      "en": "Concepts"
+    },
+    "concept_columns": {
+      "ja": "概念、英語、一言の説明",
+      "en": "Concept, English, One-phrase explanation"
+    },
+    "review_questions": {
+      "ja": "復習用の問い",
+      "en": "Review questions"
+    },
+    "open_questions": {
+      "ja": "開いたままの問い",
+      "en": "Open questions"
+    },
+    "remaining_sections": {
+      "ja": "残った節",
+      "en": "Remaining sections"
+    },
+    "after_dialogue": {
+      "ja": "対話後に追記",
+      "en": "To be added after the dialogue"
+    },
+    "none": {
+      "ja": "なし",
+      "en": "none"
+    },
+    "reading_form_prefix": {
+      "ja": "読む形　",
+      "en": "Reading form: "
+    }
+  },
+  "curriculum": {
+    "term": {
+      "ja": "第n期",
+      "en": "Term n"
+    },
+    "theme": {
+      "ja": "テーマ",
+      "en": "Theme"
+    },
+    "on_hold": {
+      "ja": "待ち",
+      "en": "On hold"
+    },
+    "however": {
+      "ja": "ただし",
+      "en": "except"
+    },
+    "done": {
+      "ja": "- 済　",
+      "en": "- Done: "
+    },
+    "resting": {
+      "ja": "休み",
+      "en": "Paused"
+    },
+    "theme_handling": {
+      "ja": "テーマの扱い",
+      "en": "Theme handling"
+    },
+    "formula_themes": {
+      "ja": "式を使うテーマ",
+      "en": "Themes that use formulas"
+    },
+    "foundation_theme": {
+      "ja": "計算の土台のテーマ",
+      "en": "Calculation-foundation theme"
+    },
+    "reading_form_theme": {
+      "ja": "読む形のテーマ",
+      "en": "Reading-form theme"
+    },
+    "fast_moving_themes": {
+      "ja": "研究の進みが速いテーマ",
+      "en": "Fast-moving research themes"
+    },
+    "paper_themes": {
+      "ja": "論文本体まで読むテーマ",
+      "en": "Themes read from the papers themselves"
+    }
+  },
+  "profile": {
+    "learner": {
+      "ja": "学習者",
+      "en": "Learner"
+    },
+    "name": {
+      "ja": "名前",
+      "en": "Name"
+    },
+    "time_zone": {
+      "ja": "時間帯",
+      "en": "Time zone"
+    },
+    "language": {
+      "ja": "届ける言語",
+      "en": "Language"
+    },
+    "environment": {
+      "ja": "学ぶ環境",
+      "en": "Learning environment"
+    },
+    "about": {
+      "ja": "学習者について",
+      "en": "About the learner"
+    },
+    "locations": {
+      "ja": "置き場所",
+      "en": "Locations"
+    },
+    "public_copy": {
+      "ja": "公開用の写し",
+      "en": "Public copy"
+    },
+    "omit_topics": {
+      "ja": "写しから外す話",
+      "en": "Topics kept out of the copy"
+    },
+    "articles": {
+      "ja": "記事にするとき",
+      "en": "Writing articles"
+    },
+    "engine_release": {
+      "ja": "本体の公開",
+      "en": "Engine release"
+    }
+  },
+  "map": {
+    "title": {
+      "ja": "定着の地図",
+      "en": "Retention map"
+    },
+    "until": {
+      "ja": "{month}月{day}日まで",
+      "en": "up to {month}/{day}"
+    },
+    "stacking": {
+      "ja": "積み順",
+      "en": "Stacking order"
+    },
+    "by_lesson": {
+      "ja": "回ごとの概念",
+      "en": "Concepts by lesson"
+    },
+    "legend_size": {
+      "ja": "大きいほど次が先",
+      "en": "Larger: next review is further off"
+    },
+    "legend_grown": {
+      "ja": "前より育った",
+      "en": "Grew since last time"
+    },
+    "legend_stuck": {
+      "ja": "足踏み",
+      "en": "Stuck"
+    },
+    "legend_unrated": {
+      "ja": "まだ測っていない",
+      "en": "Not measured yet"
+    },
+    "legend_recovered": {
+      "ja": "外れのあとに通った",
+      "en": "Passed after a miss"
+    }
+  },
+  "phrase": {
+    "start": {
+      "ja": "はじめる",
+      "en": "start"
+    },
+    "next_lesson": {
+      "ja": "次の回",
+      "en": "next lesson"
+    },
+    "review_mode": {
+      "ja": "復習モード",
+      "en": "review mode"
+    },
+    "weakness_mode": {
+      "ja": "弱点克服モード",
+      "en": "weakness mode"
+    },
+    "end_review_period": {
+      "ja": "復習の期間を終える",
+      "en": "end the review period"
+    },
+    "to_main_text": {
+      "ja": "本文へ",
+      "en": "on to the lesson"
+    },
+    "move_on": {
+      "ja": "先へ",
+      "en": "move on"
+    },
+    "make_note": {
+      "ja": "ノートにして",
+      "en": "make it a note"
+    },
+    "record_it": {
+      "ja": "記録して",
+      "en": "record it"
+    },
+    "as_a_trial": {
+      "ja": "試しに",
+      "en": "as a trial"
+    },
+    "show_map": {
+      "ja": "地図を見せて",
+      "en": "show me the map"
+    },
+    "show_table": {
+      "ja": "対応表を見せて",
+      "en": "show me the correspondence table"
+    },
+    "make_figure": {
+      "ja": "図にして",
+      "en": "make it a figure"
+    },
+    "dig_themes": {
+      "ja": "テーマを掘って",
+      "en": "dig for themes"
+    },
+    "add_theme": {
+      "ja": "テーマを足したい",
+      "en": "I want to add a theme"
+    },
+    "dig_question": {
+      "ja": "問いを掘りたい",
+      "en": "I want to dig into a question"
+    },
+    "show_bundles": {
+      "ja": "問いの束を見せて",
+      "en": "show me the question bundles"
+    }
+  }
+}

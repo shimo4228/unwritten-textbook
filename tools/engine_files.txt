@@ -1,0 +1,27 @@
+# 本体のファイルの一覧。tools/engine.py が読む。
+# 一行に一つ。** は下のフォルダすべて、* は一つの階層の中。# で始まる行と空行は読まない。
+# ここに無いファイル（学習者の設定 learner/ と CURRICULUM.md、記録 notes/ lessons/ prep/ logs/ docs/、
+# evals/ の材料と結果）は、公開へ写されず、新しい版を取り込むときにも触られない。
+CLAUDE.md
+AGENTS.md
+APPROACH.md
+README.md
+README.en.md
+GUIDE.md
+GUIDE.en.md
+SCHEDULE.md
+CHANGELOG.md
+VERSION
+LICENSE
+.gitignore
+.claude/settings.json
+.claude/skills/**
+.agents/skills
+examples/**
+tools/*.py
+tools/labels.json
+tools/requirements.txt
+tools/engine_files.txt
+evals/README.md
+assets/**
+.github/workflows/*.yml

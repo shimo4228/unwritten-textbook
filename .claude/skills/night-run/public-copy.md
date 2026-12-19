@@ -1,0 +1,9 @@
+# The public copy (写し)
+
+Put a copy of the body texts and notes, with names masked, in the public repository (「公開用の写し」 (public copy) under 「置き場所」 (locations) in learner/profile.md; called "the destination" below). If no destination is written, skip this stage and write 「写し先が無い」 ("no destination") in the final report. Figures are not copied.
+
+1. Make the public copy. At the root of this repository, run python3 tools/public_copy.py <the destination's working tree>. In cloud runs, the working tree is placed next to this repository. If it is not there, clone it. In a trial run, cut a trial/<date and time> branch in the destination before running
+   - Read the 「変わったファイル」 ("changed files") that the script puts out at the end, both body texts and notes. If there are proper names not in the names to mask (learner/public-copy-names.txt) (family, acquaintances, pets), add them to that list. If there are specific matters about health, family, money or relationships, or matters that fall under 「写しから外す話」 (matters to leave out of the copy) under 「置き場所」 in learner/profile.md, add the lines of those bullets to learner/public-copy-omit.txt. After adding, run it again
+   - If the script stops (a name remains, a line to omit is not found in the original), fix learner/public-copy-names.txt or learner/public-copy-omit.txt as its output says, and run it again until it passes. Do not commit the destination while it does not pass. If it cannot be fixed, do not push the copy; write it in the final report and go on to the prep
+   - If either of the two lists in learner/ was changed, commit to this repository's main and push in a real run. In a trial run, do not commit
+2. In a real run, commit to the destination's main and push. Send with git push origin HEAD:main, and after sending, confirm it arrived with git log -1 origin/main. In a trial run, push to the trial branch that was cut

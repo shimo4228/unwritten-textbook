@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="t d" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title id="t">How the loop runs</title><desc id="d">At night the agent reads surveys and primary sources and writes tomorrow's lesson and questions; it arrives in the morning; your answers are kept; each concept comes back at a spaced interval, and the record feeds the next night. At the centre are the themes and weak spots you bring.</desc>
+<rect width="960" height="620" fill="#FBF8EF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/></marker></defs>
+<rect x="60" y="60" width="340" height="180" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+<text x="230.0" y="122" text-anchor="middle" font-size="30" font-weight="700" fill="#1A1A1A">Prepare at night</text>
+<text x="230.0" y="168" text-anchor="middle" font-size="20" fill="#1A1A1A">Reads surveys and primary</text>
+<text x="230.0" y="198" text-anchor="middle" font-size="20" fill="#1A1A1A">sources, writes tomorrow</text>
+<rect x="560" y="60" width="340" height="180" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+<text x="730.0" y="122" text-anchor="middle" font-size="30" font-weight="700" fill="#1A1A1A">Lesson arrives</text>
+<text x="730.0" y="168" text-anchor="middle" font-size="20" fill="#1A1A1A">One section at a time,</text>
+<text x="730.0" y="198" text-anchor="middle" font-size="20" fill="#1A1A1A">you answer as you go</text>
+<rect x="560" y="380" width="340" height="180" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+<text x="730.0" y="442" text-anchor="middle" font-size="30" font-weight="700" fill="#1A1A1A">Answers are kept</text>
+<text x="730.0" y="488" text-anchor="middle" font-size="20" fill="#1A1A1A">What passed, what missed,</text>
+<text x="730.0" y="518" text-anchor="middle" font-size="20" fill="#1A1A1A">which words stopped you</text>
+<rect x="60" y="380" width="340" height="180" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+<text x="230.0" y="442" text-anchor="middle" font-size="30" font-weight="700" fill="#1A1A1A">Comes back spaced</text>
+<text x="230.0" y="488" text-anchor="middle" font-size="20" fill="#1A1A1A">Each concept has a due date;</text>
+<text x="230.0" y="518" text-anchor="middle" font-size="20" fill="#1A1A1A">weak spots are rebuilt</text>
+<path d="M405,150 L552,150" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M730,245 L730,372" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M555,470 L408,470" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M230,375 L230,248" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#a)" stroke-dasharray="8 7"/>
+<text x="480" y="596" text-anchor="middle" font-size="19" fill="#1A1A1A">┄ the record feeds the next night</text>
+<rect x="352" y="262" width="256" height="96" rx="48" fill="#058CB8"/>
+<text x="480" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">The themes and weak</text>
+<text x="480" y="332" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">spots you bring</text>
+</svg>

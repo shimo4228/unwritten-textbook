@@ -64,11 +64,22 @@ unwritten-textbook は、その続きを引き受けます。AI エージェン�
 
 何を学ぶか、どこで止まっているかは、あなたが持ち込みます。問題が分かりにくければ、その場で言います。その問題はその場で直り、決まりに関わることは、仕組みの決まりのほうが直ります。自分の中にテーマがあり、AI と対話しながら進められる人に向けた仕組みです。
 
+## まず一回だけ試す
+
+Claude Code なら、何も設定せずに一回だけ講義を受けられます。どのセッションからでも、プラグインを入れて skill を呼びます。
+
+```
+/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
+/unwritten-textbook:try
+```
+
+学びたいことを聞き、資料を調べて短い講義を一つ書き、一問ずつ出して、答え合わせのあとで止まります。記録は残さないので、あとで戻ってくる問題はありません。概念が戻ってくる所は、下の「始め方」で足されます。
+
 ## 始め方
 
 要るものは、定期実行のできる AI エージェント（作者は Claude Code）、GitHub の非公開リポジトリ、Python 3.11 以上です。アプリもサーバーもありません。中身は Markdown の決まりと小さな Python の道具だけです。
 
-1. このリポジトリの「Use this template」から、自分の非公開リポジトリを作ります
+1. このリポジトリの「Use this template」から、自分の非公開リポジトリを作ります。`gh repo create my-course --template shimo4228/unwritten-textbook --private --clone` でも作れます
 2. そのリポジトリをエージェントで開き、「はじめる」と言います
 3. 聞かれることに答えます。エージェントがカリキュラムの案を出し、定期実行を置きます。「次の回」と言えば、最初の回が始まります
 
@@ -99,6 +110,7 @@ unwritten-textbook は、自分でテーマと課題を持ち込める独学者�
 - 構成　CLAUDE.md（AGENTS.md は同じ文書への symlink）が前提、三つの原則、書式を持ち、場面ごとの段取りは .claude/skills/（.agents/skills/ は symlink）の SKILL.md にあります。skill は setup、theme-dig、morning-run、review-mode、weakness-mode、weakness-analysis、question-bundles、night-run、release
 - 言語　決まりは英語、講義とノートは設定した言語（確かめられているのは日本語）。道具は Python 3.11 以上で、依存は fsrs、pillow、matplotlib
 - 復習の期日　概念ごとの出来事の記録（prep/recall.jsonl）から、FSRS（[py-fsrs](https://github.com/open-spaced-repetition/py-fsrs)）で毎回計算し直します
+- 試す入口　プラグインの定義（.claude-plugin/）が skill を一つ出します。try（plugin/skills/try/）は、設定なしで講義を一回届け、記録を残しません
 - 三つの層　本体（tools/engine_files.txt の一覧）、学習者の設定（learner/profile.md、learner/runtime.md、CURRICULUM.md）、記録（notes/、lessons/、prep/、logs/、docs/）。本体だけが公開され、版ごとに更新されます
 - 三つの原則　届ける単位は一往復（一つ出し、一つ返す）。一回に芯は一つ。外れたら、まず問題の形と環境に原因を探す
 - 進め方　答え合わせは一通で止まり、学ぶ人が「次へ」と言ってから次の問題や次の節に進みます

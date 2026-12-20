@@ -32,7 +32,7 @@ There is no fixed deck and no fixed table of contents. The course is rebuilt eve
 ## How it works
 
 <p align="center">
-  <img src="assets/overview.svg" width="760" alt="At night the agent reads surveys and primary sources and writes tomorrow's lesson and questions. In the morning the lesson arrives. Your answers become a record. Each concept comes back after a spaced interval, and the record feeds the next night. At the centre are the themes and weak spots that you bring.">
+  <img src="assets/overview.png" width="760" alt="At night the agent reads surveys and primary sources and writes tomorrow's lesson and questions. In the morning the lesson arrives. Your answers become a record. Each concept comes back after a spaced interval, and the record feeds the next night. At the centre are the themes and weak spots that you bring.">
 </p>
 
 - Night: the agent rereads the day's dialogue, researches surveys and primary sources, and writes tomorrow's lesson with its questions

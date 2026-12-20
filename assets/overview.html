@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f7f4ec;--ink:#222624;--moss:#33523d;--line:#7c9484;--wash:#e4e9e5;--mincho:"Noto Serif CJK JP",serif;--ui:"Noto Sans CJK JP",sans-serif;--lat:"Liberation Serif",serif}
+body{width:1600px;height:1000px;background:var(--paper);color:var(--ink);font-family:var(--mincho);position:relative;overflow:hidden}
+.box{position:absolute;width:520px;height:250px;background:#fffdf8;border:1px solid #d9d5c8;border-radius:4px;padding:30px 44px}
+.tag{font-family:var(--ui);font-weight:700;font-size:18px;letter-spacing:.14em;color:var(--moss);display:flex;align-items:center;gap:14px}
+.tag:after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-weight:600;font-size:40px;margin:14px 0 10px;letter-spacing:.01em}
+p{font-size:25px;line-height:1.7;color:#3a403d}
+.en h2{font-family:var(--lat);font-weight:400;font-size:42px;margin:18px 0 12px}
+.en p{font-family:var(--lat);font-size:27px;line-height:1.4}
+#a{left:110px;top:90px}#b{left:970px;top:90px}#c{left:970px;top:600px}#d{left:110px;top:600px}
+.mid{position:absolute;left:630px;top:400px;width:340px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-top:1.5px solid var(--moss);border-bottom:1.5px solid var(--moss);background:var(--paper)}
+.mid small{font-family:var(--ui);font-weight:700;font-size:16px;letter-spacing:.14em;color:var(--moss);margin-bottom:8px}
+.mid b{font-weight:600;font-size:30px;line-height:1.45;color:var(--moss)}
+.en .mid b{font-family:var(--lat);font-weight:400;font-size:31px;line-height:1.25}
+.note{position:absolute;left:0;right:0;top:905px;text-align:center;font-family:var(--ui);font-size:20px;color:#555b58}
+.lbl{position:absolute;font-family:var(--ui);font-size:18px;color:var(--moss);font-weight:700}
+svg{position:absolute;left:0;top:0}
+</style></head><body></body><script>
+const T={ja:{t:["夜","朝","そのあと","数日後"],h:["回と問題を仕込む","回が届く","答えが記録になる","間を空けて戻る"],
+p:["概説と一次資料を読み、<br>明日の回と問題を書く","一節読んで、問題に一つ答える。<br>答え合わせで止まる","通った、外れた、<br>止まった言葉が残る","概念ごとに期日を持ち、<br>弱い所は固め直す"],
+ms:"中心にあるもの",m:"あなたが持ち込む<br>テーマと弱点",n:"点線　記録が次の夜の材料になる"},
+en:{t:["NIGHT","MORNING","AFTER THAT","DAYS LATER"],h:["The lesson is prepared","The lesson arrives","Answers are kept","Concepts come back"],
+p:["Reads surveys and primary sources,<br>writes tomorrow’s lesson and questions","Read a section, answer one question.<br>It stops at the answer check","What passed, what missed,<br>and the words that stopped you","Each concept has a due date;<br>weak spots are rebuilt"],
+ms:"AT THE CENTRE",m:"The themes and weak<br>spots you bring",n:"Dotted line: the record feeds the next night"}};
+const L=new URLSearchParams(location.search).get('l')||'ja',t=T[L];document.body.className=L;
+const ids=['a','b','c','d'];
+document.body.innerHTML=`<svg width="1600" height="1000"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#33523d"/></marker></defs>
+<g stroke="#33523d" stroke-width="1.5" fill="none" marker-end="url(#m)">
+<path d="M650,215 H950"/><path d="M1230,360 V580"/><path d="M950,725 H650"/><path d="M370,580 V360" stroke-dasharray="7 7"/></g></svg>`+
+ids.map((id,i)=>`<div class="box" id="${id}"><div class="tag">${t.t[i]}</div><h2>${t.h[i]}</h2><p>${t.p[i]}</p></div>`).join('')+
+`<div class="mid"><small>${t.ms}</small><b>${t.m}</b></div><div class="note">${t.n}</div>`;
+</script></html>

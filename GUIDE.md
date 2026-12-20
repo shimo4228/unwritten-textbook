@@ -12,7 +12,7 @@ You need
 
 Steps
 
-1. Create your own private repository from this one with "Use this template"
+1. Create your own private repository from this one with "Use this template", or with `gh repo create my-course --template shimo4228/unwritten-textbook --private --clone`
 2. Open it with your agent and say 「はじめる」 (start)
 3. Answer the questions: what you want to learn and why, where you are stuck, your study setting, and what kind of examples you like. If you cannot yet put what you want to learn into words, the agent reads the places you allow (past conversations, repositories, folders) and proposes candidate themes. You choose
 4. The agent researches the theme and proposes a curriculum cut into segments. You add, remove and reorder

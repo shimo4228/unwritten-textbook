@@ -6,6 +6,9 @@
 
 ## 未公開
 
+- 設定なしで講義を一回だけ試す入口を足した。Claude Code にプラグインとして入れ、skill: try を呼ぶ（.claude-plugin/、plugin/skills/try/）。問題と答え合わせの形は本体と同じで、記録は残さない
+- README と GUIDE の始め方に、gh でテンプレートから非公開リポジトリを作る一行を足した
+
 ## 0.2.2　2026-12-20
 
 - 英語を先にした。README.md と GUIDE.md が英語、日本語は README.ja.md と GUIDE.ja.md（前の README.en.md と GUIDE.en.md は無くなった）

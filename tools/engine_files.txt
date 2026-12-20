@@ -17,6 +17,8 @@ LICENSE
 .claude/settings.json
 .claude/skills/**
 .agents/skills
+.claude-plugin/*.json
+plugin/**
 examples/**
 tools/*.py
 tools/labels.json

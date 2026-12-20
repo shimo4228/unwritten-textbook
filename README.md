@@ -64,11 +64,22 @@ The lesson stops here. You can ask why "3 kg" settles it, or say "next" for the 
 
 You bring what to learn and where you are stuck. When a question is unclear, you say so on the spot. That question is fixed on the spot, and if the matter concerns the rules, the rules of the system are fixed. It is built for people who have themes of their own and can move forward in dialogue with an AI.
 
+## Try one lesson first
+
+With Claude Code you can take a single lesson before setting anything up. In any session, install the plugin and call its skill:
+
+```
+/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
+/unwritten-textbook:try
+```
+
+It asks what you want to learn, writes one short lesson from sources, and delivers it one question at a time, stopping after each answer check. It keeps no record, so nothing comes back afterwards. The return of each concept is what the full setup below adds.
+
 ## Getting started
 
 You need an AI agent that supports scheduled runs (the author uses Claude Code), a private GitHub repository, and Python 3.11 or later. There is no app and no server: the whole system is a set of Markdown conventions and a few small Python tools.
 
-1. Create your own private repository from this one with "Use this template"
+1. Create your own private repository from this one with "Use this template", or with `gh repo create my-course --template shimo4228/unwritten-textbook --private --clone`
 2. Open it with your agent and say "start" (「はじめる」)
 3. Answer what it asks. The agent proposes a curriculum and sets up the scheduled runs. Say "next lesson" and the first lesson begins
 
@@ -101,6 +112,7 @@ Facts
 - Layout: CLAUDE.md (AGENTS.md is a symlink to it) holds the premise, three principles and formats. Procedures per situation are SKILL.md files under .claude/skills/ (.agents/skills/ is a symlink). The skills are setup, morning-run, review-mode, weakness-mode, weakness-analysis, question-bundles, night-run and release
 - Language: the rules are in English; lessons and notes are in the language you set (only Japanese has been tested). Tools need Python 3.11 or later and depend on fsrs, pillow and matplotlib
 - Due dates: recomputed each time from a per-concept event log (prep/recall.jsonl) with FSRS ([py-fsrs](https://github.com/open-spaced-repetition/py-fsrs))
+- Trial: a plugin manifest (.claude-plugin/) exposes one skill, try (plugin/skills/try/), which delivers a single lesson with no setup and keeps no record
 - Three layers: the engine (listed in tools/engine_files.txt), learner settings (learner/profile.md, learner/runtime.md, CURRICULUM.md), and records (notes/, lessons/, prep/, logs/, docs/). Only the engine is published and versioned
 - Three principles: the unit of delivery is one exchange (one item out, one answer back); one lesson has one core; after a miss, look for the cause in the form of the question and the setting first
 - Pacing: an answer check is a message of its own. The lesson stops there and goes on to the next question or section only when the learner says "next"

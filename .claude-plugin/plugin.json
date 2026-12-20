@@ -1,0 +1,9 @@
+{
+  "name": "unwritten-textbook",
+  "description": "Try one lesson of unwritten-textbook with no setup: the agent asks what you want to learn, writes a short lesson from sources, and delivers it one question at a time, stopping after each answer check.",
+  "author": { "name": "shimo4228" },
+  "homepage": "https://github.com/shimo4228/unwritten-textbook",
+  "repository": "https://github.com/shimo4228/unwritten-textbook",
+  "license": "MIT",
+  "skills": ["./plugin/skills/"]
+}

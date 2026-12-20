@@ -1,120 +1,122 @@
-[日本語](README.md) | [English](README.en.md)
+[English](README.md) | [日本語](README.ja.md)
 
 # unwritten-textbook
 
 <p align="center">
-  <img src="assets/cover.ja.png" width="760" alt="教科書の無い分野に、自分ひとりのための講座が毎朝届く。問題が一つ出て、答え合わせで止まり、数日後に場面を変えて戻ってくる。">
+  <img src="assets/cover.png" width="760" alt="A course written for you alone arrives every morning, in a field that has no textbook. One question is asked, the lesson stops at the answer check, and the concept comes back days later in a different scene.">
 </p>
 
-教科書の無い分野に、自分ひとりのための講座が毎朝届きます。
-読んで終わりにしません。学んだ概念は、身につくまで問題になって戻ってきます。
+A course written for you alone arrives every morning, in a field that has no textbook.
+It does not end when you finish reading. Each concept comes back as a question until it sticks.
 
-## なぜ作ったか
+## Why it exists
 
-LLM と話せば、どんな分野もその場で分かります。論文を渡して壁打ちし、議論して、納得して終わる。そのときは、勉強した気になっています。
+Talk to an LLM and any field makes sense on the spot. You hand it a paper, push back, argue, and end satisfied. At that moment you feel you have studied.
 
-一週間後、その概念を自分で使えるかと聞かれると、使えません。分かったことと、身についたことは別です。積み重ねるには、思い出すこと、間を空けてまた使うこと、外れた所を固め直すことが要ります。対話は、そこまで面倒を見ません。
+A week later, asked to use that concept yourself, you cannot. Understanding something and having it are different. To build on what you learn, you have to recall it, use it again after a gap, and rebuild the places where you missed. A conversation does not see to any of that.
 
-unwritten-textbook は、その続きを引き受けます。AI エージェントが講義を書き、一節ごとに問題を一つ出し、答え合わせのあとで止まります。答えた概念には期日が付き、場面を変えて戻ってきます。外れが続く概念は、止まっている一手まで分けて固め直します。
+unwritten-textbook takes over from there. The AI agent writes the lesson, asks one question per section, and stops after the answer check. Each concept you answer gets a due date and comes back in a different scene. A concept you keep missing is broken down to the single step where you stop, and rebuilt from it.
 
-隙間の時間に、スマホでも PC でも、ノートが無くても進められます。問題は一度に一つで、一言で答えられます。
+It fits into spare minutes, on a phone or a computer, with no notebook. One question at a time, answered in a word.
 
-作者は長く、自作の Anki のカードで学んできました。いま学びたいことは、何本かの論文と自分の問いのあいだにあります。たとえば「ラウッコネンを読む」。意識と能動的推論の論文三本を、式が支える所と類推の所に分けて読みたい。そういう教科書はどこにもなく、カードの材料から自分で作るしかありません。その作業ごと LLM に渡し、LLM のある時代の学びの形を切り拓きます。
+For years the author studied with self-made Anki cards. What the author wants to learn now sits between a handful of papers and the author's own questions. "Reading Laukkonen", for example: three papers on consciousness and active inference, read by separating what the equations support from what is analogy. No textbook covers that, so even the material to make cards from would have to be built by hand. This system hands that whole job to the LLM, and opens up what learning looks like in the age of LLMs.
 
-## 毎晩、あなたに合わせて作り直されます
+## Rebuilt around you every night
 
-決まったデッキも、決まった目次もありません。講座は、あなたの答えと対話から、毎晩作り直されます。
+There is no fixed deck and no fixed table of contents. The course is rebuilt every night from your answers and your dialogue.
 
-- つまずきから　外れた答えを読み、どの一手で止まっているかを分析します。その一手のための問題を新しく作り、通るまで場面を変えて出し直します
-- 対話から　講義の中であなたが聞いたこと、引っかかったこと、異議を読み、関心がどこにあるかを見極めます。次の回の中身を切り直し、テーマの足し方や進め方を提案します
-- 定着から　概念ごとの出来から、次に戻ってくる日を毎晩計算し直します
+- From your stumbles: the agent reads the answers you missed and works out the single step where you stop. It writes new questions for that step and brings them back in different scenes until you pass
+- From the dialogue: it reads what you asked, where you got caught and what you objected to during the lesson, and works out where your interest lies. It recuts the next lesson and proposes themes to add and ways to go on
+- From retention: it recalculates every night, concept by concept, the day each one comes back
 
-## どう動くか
+## How it works
 
 <p align="center">
-  <img src="assets/overview.ja.png" width="760" alt="夜に AI が概説と一次資料を読んで明日の回と問題を書き、朝に届き、答えが記録になり、概念ごとに間を空けて戻ってくる。その記録が次の夜の材料になる。中心にあるのは、あなたが持ち込むテーマと弱点。">
+  <img src="assets/overview.png" width="760" alt="At night the agent reads surveys and primary sources and writes tomorrow's lesson and questions. In the morning the lesson arrives. Your answers become a record. Each concept comes back after a spaced interval, and the record feeds the next night. At the centre are the themes and weak spots that you bring.">
 </p>
 
-- 夜　エージェントがその日の対話を読み返し、概説と一次資料を調べて、明日の回と問題を書きます
-- 朝　届いた回を、一節読んで問題に一つ答える、の繰り返しで進めます。答え合わせのあとは止まり、あなたが「次へ」と言うまで先へ進みません。咀嚼する時間も、疑問をぶつける時間も、そこにあります
-- そのあと　答えは記録になり、概念ごとに間を空けて戻ってきます。外れが続く概念は、止まっている一手まで分けて固め直します
+- Night: the agent rereads the day's dialogue, researches surveys and primary sources, and writes tomorrow's lesson with its questions
+- Morning: you work through that lesson one section at a time, answering one question per turn. After each answer check the lesson stops, and it does not move on until you say "next". That pause is where you digest the answer or push back on it
+- After that: your answers become a record, and each concept returns after a spaced interval. A concept you keep missing is broken down to the single step where you stop, and rebuilt from there
 
-実際に届いた問題と、答えたあとのやりとりです（概念工学の第15回から）。
+A question that was actually delivered, and the exchange after the answer (from lesson 15 of the conceptual engineering theme, translated from Japanese).
 
-> **次の問題**
+> **Next question**
 >
-> 二人が「このかばんは重いか」と言い合っています。中身も、重さが3キロであることも、二人とも知っています。「重い」と、それに近い「重たい」「ずっしり」を使わずに、二人が言い直します。
+> Two people are arguing over "Is this bag heavy?" Both know what is in it, and both know it weighs 3 kg. They restate their views without using "heavy" or words close to it, such as "weighty" or "hefty".
 >
-> 言い直したあとも、二人の意見が分かれる文は残るでしょうか。
+> After restating, is there still a sentence on which the two disagree?
 >
-> 1. 残る
-> 2. 残らない
+> 1. There is
+> 2. There is not
 
-> あなた　1
+> You: 1
 
-> **答え合わせ**
+> **Answer check**
 >
-> 外れです。
+> Miss.
 >
-> 「重い」とそれに近い語を使わずに言うと、「このかばんは3キロある」になり、これには二人とも同意します。割れていたのは、「重い」という語をどこから使うかだけでした。チャーマーズの消去法で、言葉の争いと分かる形です。
+> Said without "heavy" and the words close to it, the claim becomes "this bag weighs 3 kg", and both agree with that. All they were split on was where to start using the word "heavy". This is Chalmers' method of elimination, and it shows the dispute was a verbal one.
 
-ここで止まります。「なぜ3キロと言い直せるのか」と聞いてもいいし、「次へ」と言えば次の問題が出ます。この概念は、数日後に場面を変えて戻ってきます。
+The lesson stops here. You can ask why "3 kg" settles it, or say "next" for the next question. A few days later this concept comes back in a different scene.
 
-## 受け身では回りません
+## It does not run passively
 
-何を学ぶか、どこで止まっているかは、あなたが持ち込みます。問題が分かりにくければ、その場で言います。その問題はその場で直り、決まりに関わることは、仕組みの決まりのほうが直ります。自分の中にテーマがあり、AI と対話しながら進められる人に向けた仕組みです。
+You bring what to learn and where you are stuck. When a question is unclear, you say so on the spot. That question is fixed on the spot, and if the matter concerns the rules, the rules of the system are fixed. It is built for people who have themes of their own and can move forward in dialogue with an AI.
 
-## 始め方
+## Getting started
 
-要るものは、定期実行のできる AI エージェント（作者は Claude Code）、GitHub の非公開リポジトリ、Python 3.11 以上です。アプリもサーバーもありません。中身は Markdown の決まりと小さな Python の道具だけです。
+You need an AI agent that supports scheduled runs (the author uses Claude Code), a private GitHub repository, and Python 3.11 or later. There is no app and no server: the whole system is a set of Markdown conventions and a few small Python tools.
 
-1. このリポジトリの「Use this template」から、自分の非公開リポジトリを作ります
-2. そのリポジトリをエージェントで開き、「はじめる」と言います
-3. 聞かれることに答えます。エージェントがカリキュラムの案を出し、定期実行を置きます。「次の回」と言えば、最初の回が始まります
+1. Create your own private repository from this one with "Use this template"
+2. Open it with your agent and say "start" (「はじめる」)
+3. Answer what it asks. The agent proposes a curriculum and sets up the scheduled runs. Say "next lesson" and the first lesson begins
 
-くわしい手順は [GUIDE.md](GUIDE.md) にあります。
+The full steps are in [GUIDE.md](GUIDE.md).
 
-## もっと知る
+> **Language.** The rules (CLAUDE.md and the skills) are written in English. Lessons and notes are delivered in the language you set (「届ける言語」 in learner/profile.md). Headings and markers (such as 「答え合わせ」 and 「- 済　」) follow that language too: the engine holds them as keys (tools/labels.json), and at setup your agent writes their forms in your language into learner/labels.json, so no language needs support from the engine side. Only Japanese delivery has been run in real lessons so far. The time zone is a setting.
 
-- [examples/author/](examples/author/)　作者が実際に受けた回の全文と、作者のカリキュラム。何が届くかは、ここを読むのがいちばん早いです
-- [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes)　作者が 2026 年 10 月から毎朝受けてきた 80 回あまりの、本文とノート
-- [GUIDE.md](GUIDE.md)　一日の流れと使う言葉、ほかの道具と違う所、根拠とまだ言えないこと、知っておくこと、新しい版の取り込み方
-- [APPROACH.md](APPROACH.md)　この仕組みの学習観
-- [SCHEDULE.md](SCHEDULE.md)　エージェントごとの定期実行の置き方
+## Read more
 
-## ライセンス
+- [examples/author/](examples/author/): full text of lessons the author actually took, and the author's curriculum (in Japanese). The fastest way to see what arrives
+- [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes): the lessons and notes of the 80-plus mornings the author has taken since October 2026 (in Japanese)
+- [GUIDE.md](GUIDE.md): a day and the phrases you use, how it differs from other tools, the evidence and what cannot be claimed yet, things to know, updating
+- [APPROACH.md](APPROACH.md): the view of learning behind it
+- [SCHEDULE.md](SCHEDULE.md): how to set up scheduled runs for each agent
+
+## License
 
 [MIT](LICENSE)
 
 <details>
-<summary>ツールと AI アシスタント向けの資料</summary>
+<summary>For tools and AI assistants</summary>
 
-unwritten-textbook は、自分でテーマと課題を持ち込める独学者に向けて、AI エージェントが講義、問題の作成、間隔を空けた復習、弱点の固め直しを毎日回すための、Markdown の決まりと Python の道具からなる学習の仕組みです。アプリやサーバーではなく、利用者の非公開の git リポジトリに置き、定期実行のできるコーディングエージェントに読ませて動かします。
+unwritten-textbook is a study system, made of Markdown conventions and Python tools, in which an AI agent runs daily lessons, question writing, spaced review and weak-spot repair for self-directed learners who bring their own themes and problems. It is not an app or a server. It lives in the user's private git repository and is run by a coding agent that supports scheduled runs.
 
-なぜあるか。LLM との対話で学ぶと、議論して納得した所で終わり、勉強した気にはなっても、思い出す練習と間を空けた復習が無いので積み重なりません。暗記カードのアプリは復習を回しますが、カードを書く手間を学ぶ人に求め、教科書の無い分野ではカードの元になる材料もありません。この仕組みは、講義、問題、答え合わせ、期日のある復習、弱点の固め直しまでをエージェントに渡し、学ぶ人には、何を学ぶか、どこで止まっているか、を決めることと、答えることを残します。隙間の時間に、スマホでも PC でも、ノート無しで進められる形（問題は一度に一つ、一言で答えられる）に作られています。
+Why it exists. Studying by talking with an LLM ends where the discussion ends: the learner feels they have studied, but with no retrieval practice and no spaced review, nothing accumulates. Flashcard apps do run the review, but they ask the learner to write the cards, and in fields with no textbook there is no source material for cards either. This system hands lessons, questions, answer checks, review with due dates and weak-spot repair to an agent, and leaves the learner two things: deciding what to learn and where they are stuck, and answering. It is built to fit into spare minutes, on a phone or a computer, with no notebook (one question at a time, answerable in a word).
 
-事実
+Facts
 
-- 作者　shimo4228。ライセンス　MIT。状態　作者が 2026 年 10 月から毎日使用中。版は VERSION と CHANGELOG.md
-- 構成　CLAUDE.md（AGENTS.md は同じ文書への symlink）が前提、三つの原則、書式を持ち、場面ごとの段取りは .claude/skills/（.agents/skills/ は symlink）の SKILL.md にあります。skill は setup、theme-dig、morning-run、review-mode、weakness-mode、weakness-analysis、question-bundles、night-run、release
-- 言語　決まりは英語、講義とノートは設定した言語（確かめられているのは日本語）。道具は Python 3.11 以上で、依存は fsrs、pillow、matplotlib
-- 復習の期日　概念ごとの出来事の記録（prep/recall.jsonl）から、FSRS（[py-fsrs](https://github.com/open-spaced-repetition/py-fsrs)）で毎回計算し直します
-- 三つの層　本体（tools/engine_files.txt の一覧）、学習者の設定（learner/profile.md、learner/runtime.md、CURRICULUM.md）、記録（notes/、lessons/、prep/、logs/、docs/）。本体だけが公開され、版ごとに更新されます
-- 三つの原則　届ける単位は一往復（一つ出し、一つ返す）。一回に芯は一つ。外れたら、まず問題の形と環境に原因を探す
-- 進め方　答え合わせは一通で止まり、学ぶ人が「次へ」と言ってから次の問題や次の節に進みます
-- 定期実行　朝の講義、夜の記録と復習、夜の講義の仕込みの三つ。指示文とエージェントごとの置き方は SCHEDULE.md
-- 要る権限　エージェントが利用者のリポジトリの main に push します。ウェブ検索を使います。有料のエージェントの利用枠を使います
+- Author: shimo4228. License: MIT. Status: in daily use by the author since October 2026. The version is in VERSION and CHANGELOG.md
+- Layout: CLAUDE.md (AGENTS.md is a symlink to it) holds the premise, three principles and formats. Procedures per situation are SKILL.md files under .claude/skills/ (.agents/skills/ is a symlink). The skills are setup, morning-run, review-mode, weakness-mode, weakness-analysis, question-bundles, night-run and release
+- Language: the rules are in English; lessons and notes are in the language you set (only Japanese has been tested). Tools need Python 3.11 or later and depend on fsrs, pillow and matplotlib
+- Due dates: recomputed each time from a per-concept event log (prep/recall.jsonl) with FSRS ([py-fsrs](https://github.com/open-spaced-repetition/py-fsrs))
+- Three layers: the engine (listed in tools/engine_files.txt), learner settings (learner/profile.md, learner/runtime.md, CURRICULUM.md), and records (notes/, lessons/, prep/, logs/, docs/). Only the engine is published and versioned
+- Three principles: the unit of delivery is one exchange (one item out, one answer back); one lesson has one core; after a miss, look for the cause in the form of the question and the setting first
+- Pacing: an answer check is a message of its own. The lesson stops there and goes on to the next question or section only when the learner says "next"
+- Scheduled runs: morning lesson, nightly records and review, nightly lesson prep. Prompts and per-agent steps are in SCHEDULE.md
+- Permissions: the agent pushes to main of the user's repository, uses web search, and consumes a paid agent allowance
 
-最小の例。リポジトリを作り、エージェントで開いて「はじめる」と言うと、skill: setup が学びたいこと、止まっている所、学ぶ環境を一つずつ聞き、learner/profile.md、learner/runtime.md、CURRICULUM.md を書きます。そのあと「次の回」で最初の講義が始まります。
+Smallest example. Create the repository, open it with an agent and say 「はじめる」. The setup skill asks, one at a time, what you want to learn, where you are stuck and your study setting, then writes learner/profile.md, learner/runtime.md and CURRICULUM.md. After that, 「次の回」 starts the first lesson.
 
-資料の場所
+Where to read
 
-- [CLAUDE.md](CLAUDE.md)　決まりの全文
-- [APPROACH.md](APPROACH.md)　学習観と、何を見て確かめるか
-- [SCHEDULE.md](SCHEDULE.md)　定期実行の置き方
-- [examples/](examples/)　ノートと教案の見本、設定のひな形
-- [examples/author/](examples/author/)　作者が実際に受けた回の本文とノートの全文、作者のカリキュラム。この仕組みが何を出すかは、ここを読むのがいちばん早い
-- [evals/README.md](evals/README.md)　問題を検査する役の試し方
-- [CHANGELOG.md](CHANGELOG.md)　版ごとの変更
+- [CLAUDE.md](CLAUDE.md): all the rules
+- [APPROACH.md](APPROACH.md): the view of learning, and what is checked
+- [SCHEDULE.md](SCHEDULE.md): setting up scheduled runs
+- [examples/](examples/): sample note and lesson plan, templates for settings
+- [examples/author/](examples/author/): full text of lessons the author actually took, with notes, and the author's curriculum. The quickest way to see what the system produces
+- [evals/README.md](evals/README.md): how the checking roles are tested
+- [CHANGELOG.md](CHANGELOG.md): changes per version
 
 </details>

@@ -1,143 +1,142 @@
-# 使い方と背景
+# Guide and background
 
-[README](README.md) の続きです。始め方の手順、毎日の使い方、ほかの道具との違い、根拠、知っておくことをまとめています。
+This continues the [README](README.md): the setup steps, daily use, how it differs from other tools, the evidence, and things to know.
 
-## 始め方
+## Getting started
 
-要るもの
+You need
 
-- 定期実行のできる AI エージェントと、その利用枠。作者が使っているのは Claude Code（有料のプラン）です
-- GitHub の非公開リポジトリ。ノートには個人的な話も書かれるので、非公開で使います
-- 夜の実行が動く環境に、Python 3.11 以上
+- An AI agent that supports scheduled runs, with a usage allowance. The author uses Claude Code on a paid plan
+- A private GitHub repository. Notes contain personal remarks, so keep it private
+- Python 3.11 or later where the nightly run executes
 
-手順
+Steps
 
-1. このリポジトリの「Use this template」から、自分の非公開リポジトリを作ります
-2. そのリポジトリをエージェントで開き、「はじめる」と言います
-3. 聞かれることに答えます。学びたいことと理由、止まっている所、学ぶ環境、例に使ってほしい題材。学びたいことが言葉になりにくければ、エージェントが、あなたの許した所（過去の対話、リポジトリ、フォルダ）を読んでテーマの候補を出します。選ぶのはあなたです
-4. エージェントがテーマを調べ、区間に切ったカリキュラムの案を出します。足す、削る、順番を替える、を決めます
-5. 定期実行を三つ置きます（朝の講義、夜の記録と復習、夜の講義の仕込み）。エージェントごとの置き方は [SCHEDULE.md](SCHEDULE.md) にあります
-6. 「次の回」と言えば、最初の回が始まります
+1. Create your own private repository from this one with "Use this template"
+2. Open it with your agent and say 「はじめる」 (start)
+3. Answer the questions: what you want to learn and why, where you are stuck, your study setting, and what kind of examples you like. If you cannot yet put what you want to learn into words, the agent reads the places you allow (past conversations, repositories, folders) and proposes candidate themes. You choose
+4. The agent researches the theme and proposes a curriculum cut into segments. You add, remove and reorder
+5. Set up three scheduled runs (morning lesson, nightly records and review, nightly lesson prep). [SCHEDULE.md](SCHEDULE.md) has the steps per agent
+6. Say 「次の回」 (next lesson) to begin
 
-道具だけを先に確かめるなら、次の二行が通れば足ります。
+To check only the tools:
 
 ```bash
 pip install -r tools/requirements.txt
 python3 -m unittest discover -s tools -p "test_*.py"
 ```
 
-## AI が受け持つこと、あなたが決めること
+## What the agent does, what you decide
 
-| AI が受け持つ（作業） | あなたが決める（方向） |
+| The agent does the work | You set the direction |
 |---|---|
-| テーマを区間に切り、次の回の芯を決める | 何を学ぶか、どこまで行きたいか |
-| 概説と一次資料を読み、人名と年を確かめる | どこで止まっているか（弱点の持ち込み） |
-| 本文と問題を書き、別の目に見直させる | 問題や教え方への異議 |
-| 概念ごとの期日を出し、間を空けて出し直す | いつ復習するか、いつ弱点を固めるか |
-| ノート、台帳、定着の地図を毎晩書く | カリキュラムの書き換え |
+| Cuts a theme into segments and picks the core of the next lesson | What to learn and how far to go |
+| Reads surveys and primary sources, and verifies names and years | Where you are stuck (you bring your weak spots) |
+| Writes the lesson and questions, and has a second reader check them | Objections to a question or to the teaching |
+| Computes a due date per concept and asks again after an interval | When to review and when to repair a weak spot |
+| Writes notes, a ledger and a retention map every night | Changes to the curriculum |
 
-受け身では回りません。始め方の対話で、学びたいこと、止まっている所、学ぶ環境を聞かれます。使っているあいだも、問題が分かりにくければその場で言います。その問題はその場で直り、決まりに関わることは、仕組みの決まりのほうが直ります。
+It does not run for a passive learner. The setup dialogue asks what you want to learn, where you are stuck, and in what setting you study. While you use it, you say so when a question is hard to read. That question is fixed on the spot, and when the cause is a rule, the rule of the system is changed.
 
-## 一日の流れ
+## A day
 
-| いつ | 何が起きるか |
+| When | What happens |
 |---|---|
-| 朝 | その日の回が届きます。一節読んで、問題に一つ答える、を繰り返します。答え合わせのあとは止まり、「次へ」で進みます |
-| 好きなとき | 「復習モード」で、期日の来た概念をその日の分だけこなします |
-| 外れが続くとき | 「弱点克服モード」で、一つの概念を一手ずつに分けた問題で固め直します |
-| 夜（無人） | 対話がノートになり、概念ごとの次の期日が出て、明日の回が仕込まれます |
+| Morning | The day's lesson arrives. You read a section and answer one question, and repeat. After each answer check it stops, and goes on when you say "next" |
+| Any time | Review mode gives you the concepts that are due that day |
+| When misses repeat | Weak-spot mode rebuilds one concept with questions split into single steps |
+| Night (unattended) | The dialogue becomes notes, each concept gets its next due date, and tomorrow's lesson is prepared |
 
-届く問題は、こういう形です（見本）。
+A question looks like this (a sample, translated):
 
-> **小問1**
+> **Question 1**
 >
-> ある家族は、部屋の片付けが進んでいるかを、毎週出すごみ袋の数で見ていました。
-> いちばん多く袋を出した人が週末の献立を決めることにしたら、半分しか入っていない袋も出るようになりました。
+> A family tracked how well the house was being tidied by the number of rubbish bags put out each week.
+> When they decided that whoever put out the most bags would choose the weekend menu, half-empty bags started to appear.
 >
-> いまの袋の数について言えるのはどちらでしょうか。
+> Which is true of the bag count now?
 >
-> 1. 片付けが進んでいるかを、前ほど教えなくなった
-> 2. 前と同じように、片付けが進んでいるかを教えている
+> 1. It tells them less than before about how well the house is being tidied
+> 2. It tells them as much as before about how well the house is being tidied
 
-使う言葉は七つです。
+Seven phrases drive it.
 
-| 言う | 起きること |
+| You say | What happens |
 |---|---|
-| 次の回 | 次の講義を始めます |
-| 次へ（t でも） | 答え合わせのあと、次の問題か次の節に進みます |
-| 復習モード | 期日の来た概念を出します |
-| 弱点克服モード | 外れが続く概念を、一手から固め直します |
-| 地図を見せて | 概念ごとの定着を一枚の絵で見せます |
-| ノートにして | その回の対話をノートに整えます |
-| 問いを掘りたい | たまった問いを、自分の関心に当てて対話します |
+| 次の回 | The next lesson starts |
+| 次へ (or t) | After an answer check, the next question or the next section is given |
+| 復習モード | The concepts that are due are asked |
+| 弱点克服モード | A concept you keep missing is rebuilt from one step |
+| 地図を見せて | A picture of retention per concept is shown |
+| ノートにして | The dialogue of that lesson is written up as a note |
+| 問いを掘りたい | You explore the open questions that have accumulated, against your own interests |
 
-## 作者が学んでいること
+## What the author studies
 
-教科書の目次どおりに進めたい分野より、何本かの論文と自分の問いのあいだを行き来したい分野に向いています。作者のカリキュラムは、いまこうなっています。
+It suits fields where you move between a handful of papers and your own questions, more than fields you want to follow down a textbook's table of contents. The author's curriculum currently looks like this.
 
-| テーマ | 中身の例 | 受けた回 |
+| Theme | Examples | Lessons taken |
 |---|---|---|
-| 判断と測定 | 臨床判断と統計的予測、ノイズ、暗黙知、グッドハートの法則 | 20 |
-| 確率と情報理論 | 驚きの量、エントロピー、交差エントロピー、KL | 20 |
-| 概念工学 | チャーマーズの整理、言葉の争い、本質的に論争的な概念 | 20 |
-| ラウッコネンを読む | 意識と能動的推論の論文三本を、式が支える所と類推の所に分けて読む | 8 |
-| 届ける技術 | 人はなぜ人に渡すか、どう広がるか | 4 |
-| 式を読む | Σ、縦棒、期待値の記号を、文として読む練習 | 9 |
-| 解釈可能性研究を読む | 回路をたどる、モデルが自分について言うこと | これから |
+| Judgment and measurement | Clinical versus statistical prediction, noise, tacit knowledge, Goodhart's law | 20 |
+| Probability and information theory | Surprisal, entropy, cross-entropy, KL divergence | 20 |
+| Conceptual engineering | Chalmers's survey, verbal disputes, essentially contested concepts | 20 |
+| Reading Laukkonen | Three papers on consciousness and active inference, separating what the formulas support from what is analogy | 8 |
+| Getting work to readers | Why people pass things on, how things spread | 4 |
+| Reading formulas | Practice in reading Σ, the conditional bar and expectation as sentences | 9 |
+| Reading interpretability research | Tracing circuits, what models say about themselves | upcoming |
 
-一冊で足りる教科書の無いテーマばかりです。実際に届いた回を三つ、本文とノートの全文で [examples/author/](examples/author/) に置いています（概念工学、KL ダイバージェンス、論文を読む回）。カリキュラムの全体も同じ場所にあります。80 回あまりの全部は [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) にあります。自分の中にこれくらいのテーマがある人なら、同じ形で始められます。
+None of these has a single textbook that would do. Three lessons that were actually delivered are in [examples/author/](examples/author/) with their full text and notes (conceptual engineering, KL divergence, and a paper-reading lesson), together with the whole curriculum. All 80-odd lessons are in [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) (in Japanese). If you carry themes of about this size, you can start in the same way.
 
-## ほかの道具と違う所
+## How it differs from other tools
 
-LLM と対話して学ぶと、議論して納得した所で終わります。勉強した気にはなりますが、思い出す練習も、間を空けた復習も無いので、積み重なりません。暗記カードのアプリは復習を回しますが、カードを書くのはあなたです。この仕組みは、講義から復習、弱点の固め直しまでを LLM と一緒に回します。あなたが開いていないあいだに、仕組みのほうが仕事を済ませています。
+Studying by talking with an LLM ends where the discussion ends. You feel you have studied, but with no retrieval practice and no spaced review, nothing accumulates. Flashcard apps do run the review, but you write the cards. This system runs everything from the lesson to the review and the weak-spot repair together with the LLM. The system does its work while you are not there.
 
-| | 暗記カードのアプリ | 対話で教えるエージェントの道具 | この仕組み |
+| | Flashcard apps | Agent tutors you talk to | This system |
 |---|---|---|---|
-| LLM の役 | 無いか、カードを作る所だけ | その場の先生役 | 調べる、教える、出し直す、決まりを一緒に直すまで |
-| 問題を書く | あなた（か、資料から LLM） | エージェント | エージェント。計算は毎回数が変わる |
-| 教材 | あなたが用意 | 渡した資料か、その場の検索 | 夜のうちに概説と一次資料を調べる |
-| 始まり方 | あなたが開く | あなたが開く | 朝、仕込まれた回が届く |
-| 期日を持つもの | カード | 項目やモジュール | 概念（FSRS で毎晩計算し直す） |
-| 次に学ぶこと | デッキの順 | 計画の順、点が低ければ戻る | 記録から、次の回の芯を毎晩切り直す |
-| 問題の形 | カードの表と裏 | 決まっていない | 一往復。一度に一つ聞き、一言で答えられる |
-| 答え合わせのあと | 次のカード | 対話が続くか、次へ流れる | 止まる。「次へ」と言うまで進まない |
-| 外れたとき | 間隔が縮む | 弱い所へ戻る | まず問題の形を疑い、直して出し直す。理解の側なら、止まっている一手から固め直す |
-| 問題の検査 | なし | 書かれていない | 答えを知らない別の目が、先に受ける |
-| 合わない決まり | 設定を変える | 設定を変える | 対話で決まりを直し、理由を記録する |
+| Role of the LLM | None, or only making cards | A tutor for the session | Researching, teaching, re-asking, and revising the rules with you |
+| Writing questions | You (or an LLM, from your material) | The agent | The agent. Calculations get new numbers each time |
+| Material | You supply it | Material you hand over, or search on the spot | Researched overnight from surveys and primary sources |
+| How a session starts | You open it | You open it | A prepared lesson arrives in the morning |
+| What has a due date | A card | An item or a module | A concept (recomputed nightly with FSRS) |
+| What comes next | Deck order | Plan order, going back on a low score | The core of the next lesson is recut every night from the record |
+| Form of a question | Front and back of a card | Not fixed | One exchange: one thing asked, answerable in a word |
+| After the answer check | The next card | The conversation runs on, or flows to the next item | It stops, and does not go on until you say "next" |
+| After a miss | The interval shrinks | Back to the weak topic | The question is suspected first, fixed and asked again. If the cause is understanding, the concept is rebuilt from the step where you stop |
+| Checking the questions | None | Not described | A second reader that does not know the answer takes them first |
+| Rules that do not fit | Change settings | Change settings | Change the rule in dialogue, and record why |
 
-左の列の LLM の使い方と真ん中の列は、2026 年 12 月に公開されていたいくつかのアプリと道具の説明を読んでまとめたものです。道具ごとに違いがあり、FSRS を使うものや、ウェブを調べるもの、あなたの反応から次の回を書くものもあります。問題を一往復にそろえて答え合わせで止まり、概念ごとの期日で復習と弱点の固め直しまで回し、外れをまず問題の側で読むものは、探した範囲では見つかりませんでした。
+The LLM use in the left column and the middle column summarise the descriptions of several apps and tools that were public in December 2026. They differ from one another: some use FSRS, some search the web, and some write the next lesson from your reactions. Among those examined, none kept every question to one exchange and stopped at the answer check, ran review and weak-spot repair on per-concept due dates, and read a miss on the side of the question first.
 
-もう一つの違いは、作り方です。一つひとつの決まりは、実際の講義で外れた問題と、学ぶ人の異議から出ています。二つを一度に聞かない、前の問題の数を持ち越させない、場面から名前を思い出させない。問題の形についての決まりが、いちばん厚い所です。
+The other difference is how it was made. Each rule came from a question that was missed in a real lesson, or from an objection by the learner. Do not ask two things at once. Do not make the learner carry a number over from the previous question. Do not make the learner recall a name from a scene. The rules about the form of a question are the thickest part.
 
-## 根拠と、まだ言えないこと
+## Evidence, and what cannot be claimed yet
 
-この仕組みが組み合わせているのは、学習研究でよく確かめられている三つです。
+The system combines three findings that are well established in research on learning.
 
-- 思い出す練習は、読み直すより長く残ります（Roediger & Karpicke, 2006）
-- 間を空けた反復は、詰めた反復より残ります（Cepeda ほか, 2006）
-- 一人に合わせた指導は、集団の授業より効きます（VanLehn, 2011。人による個別指導の効果量はおよそ 0.79）
+- Practising retrieval is retained longer than rereading (Roediger & Karpicke, 2006)
+- Spaced repetition is retained better than massed repetition (Cepeda et al., 2006)
+- Instruction fitted to one person works better than classroom teaching (VanLehn, 2011; the effect size of human tutoring is about 0.79)
 
-この仕組みそのものの効果は、測っていません。使ったのは作者ひとりで、比べる相手もありません。言えるのは、根拠のある学び方を、カードを作る手間なしに続けられる、という所までです。考え方は [APPROACH.md](APPROACH.md) に書いています。
+The effect of this system itself has not been measured. One person has used it, and there is no comparison. What can be said is that it lets you keep up a well-supported way of studying without the work of making cards. The thinking behind it is in [APPROACH.md](APPROACH.md).
 
-## 知っておくこと
+## Things to know
 
-- 決まり（CLAUDE.md と skill）は英語で書かれています。講義とノートは、設定した言語で届きます（learner/profile.md の「届ける言語」）。見出しや印（「答え合わせ」「- 済　」など）も、その言語のものになります。本体は見出しを意味の鍵で持ち（tools/labels.json）、あなたの言語での形は、始めるときにエージェントが作って learner/labels.json に置きます。言語ごとの用意は本体の側に要りません。実際に講義を回して確かめられているのは日本語だけです。時間帯も設定で変えられます
-- 問題の形の決まりは、「スマホだけ、ノート無し、30分」といういちばん厳しい環境で鍛えたものです。そこで通る問題は、PC でも、隙間の数分でも通ります。あなたの環境は始め方の対話で書きます。問題を検査する役の指示文には、もとの環境の言い回しが残っています。直す所は始め方の対話が示します
-- いちばん確かめられているのは Claude Code です。ほかのエージェントでは、道具の対応を自分で一枚書く必要があります（[examples/runtimes/](examples/runtimes/)）
-- 夜の実行は、毎晩かなりの量を読み書きします。エージェントの利用枠を使います
-- エージェントは、あなたのリポジトリの main に直接書き込みます
+- The rules about the form of a question were hardened in the strictest setting: a phone only, no notebook, 30 minutes. A question that works there works on a computer and in a spare few minutes too. You describe your own setting in the setup dialogue. Some prompts for the checking roles still use the wording of the original setting, and the setup dialogue points to the places to change
+- Claude Code is the best-tested agent. For other agents you write one page that maps the system's roles to that agent's tools ([examples/runtimes/](examples/runtimes/))
+- The nightly run reads and writes a good deal every night and uses your agent allowance
+- The agent writes directly to the main branch of your repository
 
-## 新しい版を取り込む
+## Updating to a new version
 
-決まりと道具（本体）は、あなたの設定と記録から分かれています。新しい版は、公開された本体を手元に置いて、次の一行で取り込めます。learner/、CURRICULUM.md、ノートや記録には触れません。
+The rules and tools (the engine) are separate from your settings and records. With a checkout of the published engine at hand, one line brings in a new version. It does not touch learner/, CURRICULUM.md, your notes or your records.
 
 ```bash
-python3 tools/engine.py update <公開された本体の作業ツリー>
+python3 tools/engine.py update <path to a checkout of the published engine>
 ```
 
-エージェントに「新しい版を取り込んで」と言えば、変更点を読んでから同じことをします。版ごとの変更は [CHANGELOG.md](CHANGELOG.md) にあります。
+Changes per version are in [CHANGELOG.md](CHANGELOG.md).
 
-## 作者のほかの仕事
+## More from the author
 
-- [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes)　この仕組みで届いた本文とノートの公開の写しです。どんな回が届き、対話でどんな論点が出るかが分かります
-- [writing](https://github.com/shimo4228/writing)　作者の記事とエッセイです
+- [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes): the public copy of the lessons and notes this system has delivered
+- [writing](https://github.com/shimo4228/writing): the author's articles and essays

@@ -6,6 +6,10 @@
 
 ## 未公開
 
+## 0.2.2　2026-12-20
+
+- 英語を先にした。README.md と GUIDE.md が英語、日本語は README.ja.md と GUIDE.ja.md（前の README.en.md と GUIDE.en.md は無くなった）
+
 ## 0.2.1　2026-12-20
 
 - 仕組みの流れの図を、カバーと同じ決まり（紙の色、明朝、苔色、細い罫）で作り直した（assets/overview.ja.png、assets/overview.png。もとは assets/overview.html）。朝の箱に、答え合わせで止まることを入れた

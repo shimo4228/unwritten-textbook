@@ -42,7 +42,7 @@ It does not run for a passive learner. The setup dialogue asks what you want to 
 
 | When | What happens |
 |---|---|
-| Morning | The day's lesson arrives. You read a section and answer one question, and repeat |
+| Morning | The day's lesson arrives. You read a section and answer one question, and repeat. After each answer check it stops, and goes on when you say "next" |
 | Any time | Review mode gives you the concepts that are due that day |
 | When misses repeat | Weak-spot mode rebuilds one concept with questions split into single steps |
 | Night (unattended) | The dialogue becomes notes, each concept gets its next due date, and tomorrow's lesson is prepared |
@@ -59,11 +59,12 @@ A question looks like this (a sample, translated):
 > 1. It tells them less than before about how well the house is being tidied
 > 2. It tells them as much as before about how well the house is being tidied
 
-Six phrases drive it.
+Seven phrases drive it.
 
 | You say | What happens |
 |---|---|
 | 次の回 | The next lesson starts |
+| 次へ (or t) | After an answer check, the next question or the next section is given |
 | 復習モード | The concepts that are due are asked |
 | 弱点克服モード | A concept you keep missing is rebuilt from one step |
 | 地図を見せて | A picture of retention per concept is shown |
@@ -88,7 +89,7 @@ None of these has a single textbook that would do. Three lessons that were actua
 
 ## How it differs from other tools
 
-The difference is how far the LLM is trusted with the work. Many apps that schedule reviews on a forgetting curve keep their old shape and swap an LLM in for one part, usually making the cards (from your notes or a PDF, for example). This system runs the whole course of study together with the LLM: researching, writing the lesson, asking the questions, suspecting the question first when you miss, and changing a rule in dialogue when it does not fit. The system does its work while you are not there.
+Studying by talking with an LLM ends where the discussion ends. You feel you have studied, but with no retrieval practice and no spaced review, nothing accumulates. Flashcard apps do run the review, but you write the cards. This system runs everything from the lesson to the review and the weak-spot repair together with the LLM. The system does its work while you are not there.
 
 | | Flashcard apps | Agent tutors you talk to | This system |
 |---|---|---|---|
@@ -98,11 +99,13 @@ The difference is how far the LLM is trusted with the work. Many apps that sched
 | How a session starts | You open it | You open it | A prepared lesson arrives in the morning |
 | What has a due date | A card | An item or a module | A concept (recomputed nightly with FSRS) |
 | What comes next | Deck order | Plan order, going back on a low score | The core of the next lesson is recut every night from the record |
-| After a miss | The interval shrinks | Back to the weak topic | The question is suspected first, fixed and asked again |
+| Form of a question | Front and back of a card | Not fixed | One exchange: one thing asked, answerable in a word |
+| After the answer check | The next card | The conversation runs on, or flows to the next item | It stops, and does not go on until you say "next" |
+| After a miss | The interval shrinks | Back to the weak topic | The question is suspected first, fixed and asked again. If the cause is understanding, the concept is rebuilt from the step where you stop |
 | Checking the questions | None | Not described | A second reader that does not know the answer takes them first |
 | Rules that do not fit | Change settings | Change settings | Change the rule in dialogue, and record why |
 
-The LLM use in the left column and the middle column summarise the descriptions of several apps and tools that were public in December 2026. They differ from one another: some use FSRS, and some search the web. Among those examined, none ran unattended at night to prepare a lesson and deliver it in the morning.
+The LLM use in the left column and the middle column summarise the descriptions of several apps and tools that were public in December 2026. They differ from one another: some use FSRS, some search the web, and some write the next lesson from your reactions. Among those examined, none kept every question to one exchange and stopped at the answer check, ran review and weak-spot repair on per-concept due dates, and read a miss on the side of the question first.
 
 The other difference is how it was made. Each rule came from a question that was missed in a real lesson, or from an objection by the learner. Do not ask two things at once. Do not make the learner carry a number over from the previous question. Do not make the learner recall a name from a scene. The rules about the form of a question are the thickest part.
 
@@ -118,7 +121,7 @@ The effect of this system itself has not been measured. One person has used it, 
 
 ## Things to know
 
-- It was built for one setting: a commuter train, a phone only, 30 minutes. The setup dialogue rewrites the setting, but some prompts for the checking roles still assume it. The setup dialogue points to the places to change
+- The rules about the form of a question were hardened in the strictest setting: a phone only, no notebook, 30 minutes. A question that works there works on a computer and in a spare few minutes too. You describe your own setting in the setup dialogue. Some prompts for the checking roles still use the wording of the original setting, and the setup dialogue points to the places to change
 - Claude Code is the best-tested agent. For other agents you write one page that maps the system's roles to that agent's tools ([examples/runtimes/](examples/runtimes/))
 - The nightly run reads and writes a good deal every night and uses your agent allowance
 - The agent writes directly to the main branch of your repository

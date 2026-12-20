@@ -6,6 +6,18 @@
 
 ## 未公開
 
+## 0.2.0　2026-12-20
+
+- 答え合わせのあとで止まり、学ぶ人が「次へ」（または頭文字一字、日本語なら t）と言ってから次の問題・次の節に進むようにした。鍵 phrase.next と phrase.next_short を足した
+- README と GUIDE を、いまの考えに合わせて書き直した。LLM との対話で終わる「勉強した気」の続き（問題、答え合わせで止まる進め方、期日のある復習、弱点の固め直し）を引き受ける仕組みとして説明し、隙間の時間に、スマホでも PC でも、ノート無しで進められることを前に出した。比べる表に、問題の形と答え合わせのあとの行を足した
+- README の冒頭にカバーの画像を置いた（assets/cover.ja.png、assets/cover.png。もとは assets/cover.html）。共有用の画像は assets/social-preview.ja.png と assets/social-preview.png
+- CLAUDE.md の題を unwritten-textbook にし、冒頭の一文から通勤電車の言い回しを外した（決まりの中身は変えていない）
+- CI で、道具のテストに加えて、本体に学習者の名前や私的な語が残っていないかの検査（python3 tools/engine.py check）を走らせるようにした
+
+取り込むとき
+
+- python3 tools/labels.py check を走らせ、知らせてくる二つの鍵（phrase.next、phrase.next_short）を、自分の言語で learner/labels.json に足す
+
 ## 0.1.0　2026-12-19
 
 はじめの公開の版です。

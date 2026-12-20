@@ -275,6 +275,14 @@
       "ja": "先へ",
       "en": "move on"
     },
+    "next": {
+      "ja": "次へ",
+      "en": "next"
+    },
+    "next_short": {
+      "ja": "t",
+      "en": "n"
+    },
     "make_note": {
       "ja": "ノートにして",
       "en": "make it a note"

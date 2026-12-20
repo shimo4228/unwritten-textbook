@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f7f4ec;--ink:#222624;--moss:#33523d;--line:#7c9484;--wash:#e4e9e5;--shu:#b8442c;
+--mincho:"Noto Serif CJK JP",serif;--ui:"Noto Sans CJK JP",sans-serif}
+body{width:1600px;height:800px;background:var(--paper);color:var(--ink);font-family:var(--mincho);display:flex;overflow:hidden}
+.l{width:800px;padding:84px 0 76px 96px;display:flex;flex-direction:column}
+.name{font-family:"Liberation Serif",serif;font-size:34px;color:var(--moss);letter-spacing:.02em;border-bottom:1.5px solid var(--line);padding-bottom:18px;width:600px}
+h1{font-weight:600;font-size:58px;line-height:1.5;margin-top:64px;letter-spacing:.01em}
+.en h1{font-family:"Liberation Serif",serif;font-weight:400;font-size:60px;line-height:1.28;margin-top:60px}
+.sub{font-size:27px;line-height:1.8;margin-top:auto;color:#444a47}
+.en .sub{font-family:"Liberation Serif",serif;font-size:29px;line-height:1.5}
+.r{width:800px;padding:60px 96px 0 40px}
+.page{background:#fffdf8;border:1px solid #d9d5c8;height:100%;padding:44px 52px 0;border-bottom:none}
+.tag{font-family:var(--ui);font-weight:700;font-size:17px;letter-spacing:.14em;color:var(--moss);display:flex;align-items:center;gap:14px}
+.tag:after{content:"";flex:1;height:1px;background:var(--line)}
+.q{font-size:23px;line-height:1.7;margin:14px 0 12px}
+.en .q,.en .a{font-family:"Liberation Serif",serif;font-size:27px;line-height:1.45}
+.ch{font-size:23px;border:1px solid var(--line);border-radius:4px;padding:9px 18px;margin-bottom:8px}
+.en .ch{font-family:"Liberation Serif",serif;font-size:25px}
+.ch.sel{background:var(--wash);border-color:var(--moss)}
+.tag.t2{margin-top:24px}
+.v{font-family:var(--ui);font-weight:700;font-size:25px;color:var(--shu);margin:16px 0 8px}
+.a{font-size:23px;line-height:1.75}
+.stop{margin-top:26px;display:flex;align-items:center;gap:18px;font-family:var(--ui);font-size:19px;color:#555b58}
+.btn{background:var(--moss);color:#fff;font-weight:700;font-size:21px;padding:11px 34px;border-radius:4px}
+.back{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px;font-family:var(--ui);font-size:19px;color:var(--moss);font-weight:700}
+</style></head><body></body>
+<script>
+const T={ja:{h:"教科書の無い分野に、<br>自分ひとりのための<br>講座が毎朝届く。",s:"読んで終わりにしない。<br>学んだ概念は、身につくまで<br>問題になって戻ってくる。",
+t1:"次の問題",q:"二人が「このかばんは重いか」で争っています。<br>3キロであることは、二人とも知っています。<br>「重い」を使わずに言い直したあとも、<br>意見が分かれる文は残るでしょうか。",c1:"1　残る",c2:"2　残らない",t2:"答え合わせ",v:"外れです。",a:"「3キロある」には、二人とも同意します。<br>割れていたのは、語の使い方だけでした。",st:"ここで止まる",b:"次へ",bk:"↻　4日後、場面を変えて戻ってくる"},
+en:{h:"A course written<br>for you alone,<br>every morning,<br>where no textbook exists.",s:"It does not end when you finish reading.<br>Each concept comes back as a question<br>until it sticks.",
+t1:"NEXT QUESTION",q:"Two people argue over “Is this bag heavy?” Both know it weighs 3 kg. After they restate their views without the word “heavy”, is there still a sentence they disagree on?",c1:"1　There is",c2:"2　There is not",t2:"ANSWER CHECK",v:"Miss.",a:"Both agree that “this bag weighs 3 kg”. All they were split on was how to use the word.",st:"It stops here",b:"Next",bk:"↻　Back in 4 days, in a different scene"}};
+const L=new URLSearchParams(location.search).get('l')||'ja',t=T[L];
+document.body.className=L;if(new URLSearchParams(location.search).get('z'))document.documentElement.style.zoom=.8;
+document.body.innerHTML=`<div class="l"><div class="name">unwritten-textbook</div><h1>${t.h}</h1><div class="sub">${t.s}</div></div>
+<div class="r"><div class="page"><div class="tag">${t.t1}</div><div class="q">${t.q}</div><div class="ch sel">${t.c1}</div><div class="ch">${t.c2}</div>
+<div class="tag t2">${t.t2}</div><div class="v">${t.v}</div><div class="a">${t.a}</div>
+<div class="stop"><span class="btn">${t.b}</span><span>${t.st}</span></div><div class="back">${t.bk}</div></div></div>`;
+</script></html>

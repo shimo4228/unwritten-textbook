@@ -2,6 +2,8 @@ name: test
 on:
   push:
     branches: [main]
+    # 自分の講座では、毎晩の記録の push で走らせない
+    paths-ignore: ["learner/**", "CURRICULUM.md", "notes/**", "lessons/**", "prep/**", "logs/**", "docs/**"]
   pull_request:
 jobs:
   test:

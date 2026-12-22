@@ -9,11 +9,11 @@ A term (期) is a group of themes run in parallel. The morning run delivers the 
 - If a line starting with 「待ち」 (waiting) is placed directly under a term's heading, that term does not start and becomes a review period
 - If a line starting with 「休み」 (resting) is placed directly under a theme's heading, that theme is not chosen
 
-Write the spans, goals and theme names in your own language. Keep the headings, the line-leading keys and the words above (「- 済　」「待ち」「休み」) in Japanese as they are, because the engine and the tools read them.
+Write the spans, goals and theme names in your own language. The headings, the line-leading keys and the words above (「- 済　」「待ち」「休み」) are shown here in their Japanese forms; write them in the forms of learner/labels.json (for English: "## Term 1", "### Theme A <name>", "- Done: ", "On hold", "Paused"). The tools read those forms.
 
 ## テーマの扱い (theme handling)
 
-Handling that differs by theme. The engine (CLAUDE.md, the skills, the tools) does not name themes; it reads this section. The wording at the head of each line is read by the engine and the tools, so do not change it. Write themes by letter, separated by 「、」 when there are several. Delete any line that applies to no theme.
+Handling that differs by theme. The engine (CLAUDE.md, the skills, the tools) does not name themes; it reads this section. The wording at the head of each line is read by the engine and the tools, so use the form in learner/labels.json as it is. Write themes by letter, separated by 「、」 when there are several. Delete any line that applies to no theme.
 
 - 式を使うテーマ　<letter> (themes that use formulas: apply all of 「式を使う回」 (lessons that use formulas) in CLAUDE.md)
 - 計算の土台のテーマ　<letter> (the calculation-foundation theme: the procedures that underlie lessons that build up formulas are bundled at the head of the understanding side of this theme's ledger as 「戻る先の土台」 (the foundation to go back to))

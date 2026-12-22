@@ -75,7 +75,7 @@ svg path{fill:none;stroke:var(--pen);stroke-width:2.3;stroke-linecap:round;strok
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.4em 1.5em;border:1px solid var(--go);border-radius:.25rem;background:var(--go);color:var(--on-go);font:600 1rem/1.4 var(--font-ui);text-align:center;text-decoration:none}
 .btn.sub{background:none;color:var(--ink);border-color:var(--edge);font-weight:400;font-size:.9375rem;min-height:2.75rem;padding-inline:1em}
 .btn:disabled{background:none;border-color:transparent;color:var(--muted);font-weight:400;cursor:default}
-pre{font:.875rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:.25rem;background:var(--field);padding:.8em 1em;overflow-x:auto}
+pre{font:.875rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:.25rem;background:var(--field);padding:.8em 1em;overflow-x:auto}
 .path{display:flex;flex-direction:column;align-items:flex-start;gap:.8em}
 .path + .path{margin-top:1.2em}
 .path pre{width:100%}
@@ -145,15 +145,16 @@ en: {
      choices: ['There is', 'There is not'], answer: 1,
      check: `<p>The method of elimination leaves a sentence standing here: “This loaf was made this morning.” One nods, the other shakes their head. They agree on warm and soft, but they differ on when it was made, and that is a fact they can go and check.</p>`},
     {html: `
-      <p class="tag">One week later</p>
+      <p class="tag">The next day</p>
       <h2>The concept comes back</h2>
-      <p>In the real course the lesson ended for the day. The concept came back in lessons 11 and 12, each time in a different scene. A week later, in lesson 15, it came back as this question, without naming the method.</p>`,
-     q: `<p>Two people are arguing over “Is this bag heavy?” Both know what is in it, and both know it weighs 3 kg.</p>
-      <p>They say it again without “heavy”, “weighty” or “hefty”.</p>
-      <p>Is there still a sentence they disagree on?</p>`,
-     choices: ['There is', 'There is not'], answer: 2,
-     check: `<p>Without “heavy” and the words close to it, the claim becomes “this bag weighs 3 kg”, and both agree. The method of elimination shows a verbal dispute: all they were split on was where to start using “heavy”.</p>`,
-     note: 'If you missed this one, the real course would work out which step stopped you and bring it back in a new scene.'},
+      <p>In the real course the lesson ended there. The next morning brought another theme, judgment and measurement, and the concept came back in it as this question.</p>`,
+     q: `<p>Someone who walks in the hills can tell which mushrooms are good to eat. They know almost none of the names in the field guide.</p>
+      <p>Two people are arguing over whether to call this person “a mushroom expert”. Both know what the person can do, and both know about the names.</p>
+      <p>What are they arguing about?</p>`,
+     choices: ['A fact', 'A word'], answer: 2,
+     check: `<p>This is a verbal dispute. Ban “expert” and you get “picks the good ones, cannot name them”. Both nod. What splits them is where to use the word.</p>
+      <p>After this the concept came back a week later, and again in December, in a new scene each time.</p>`,
+     note: 'If you missed this one, the real course would work out which step stopped you and bring it back in another scene.'},
     {html: `
       <p class="tag">Something to take with you</p>
       <h2>“This model can reason.” “No, it can’t.”</h2>
@@ -163,19 +164,18 @@ en: {
       <p class="note">David J. Chalmers, <a href="https://consc.net/papers/verbal.pdf">“Verbal Disputes”</a>, Philosophical Review 120(4), 515–566, 2011</p>
       <p class="tag rule">Now with your own theme</p>
       <div class="path"><h3>Get one lesson on what you want to learn</h3>
-        <p>In Claude Code, run these two lines. It asks what you want to learn, reads sources and teaches you one short lesson.</p>
-        <pre>/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
-/unwritten-textbook:try</pre>
-        <button type="button" class="btn sub" data-copy></button></div>
+        <p>Paste this into any AI assistant that can open web pages. It asks what you want to learn, reads sources and teaches you one short lesson.</p>
+        <pre>Read https://raw.githubusercontent.com/shimo4228/unwritten-textbook/main/plugin/skills/try/SKILL.md and give me the trial lesson it describes.</pre>
+        <button type="button" class="btn sub" data-copy></button>
+        <p class="note">In Claude Code there is also <a href="${REPO}#try-one-lesson-first">a plugin</a>.</p></div>
       <div class="path"><h3>Have one arrive every morning</h3>
         <p>Set up your own course in a private repository. Concepts come back until they stick.</p>
         <a class="btn" href="${REPO}#getting-started">Getting started</a></div>
       <div class="path"><h3>Read more real lessons</h3>
-        <p>The lesson you just tried, in full, and two more the author took (in Japanese).</p>
         <ul>
-          <li><a href="${NOTES}C-10.md">Verbal disputes</a>: the full text of this lesson</li>
-          <li><a href="${NOTES}F-06.md">The first sentence decides what a paragraph is about</a>: a recent lesson, in the current format</li>
-          <li><a href="${NOTES}E-08.md">Learning recounts the likelihood table</a>: working through the equations behind a paper</li>
+          <li><a href="${REPO}/blob/main/examples/author/en/F-06.md">The first sentence decides what a paragraph is about</a>: a full lesson in English</li>
+          <li><a href="${NOTES}C-10.md">Verbal disputes</a>: the full text of the lesson you just tried (in Japanese)</li>
+          <li><a href="${NOTES}E-08.md">Learning recounts the likelihood table</a>: working through the equations behind a paper (in Japanese)</li>
         </ul></div>`}
   ]
 },
@@ -190,7 +190,7 @@ ja: {
       <h1>その言い合いは、<wbr>事実の争いか、<wbr>言葉の争いか</h1>
       <p class="note">作者が通勤電車で実際に受けた回を、三問に縮めたものです。5分ほどで終わります。インストールは要りません。答えは記録しません。</p>
       <p>二人とも同じことを知っているのに、終わらない言い合いがあります。哲学者のチャーマーズは、2011年の論文「言葉の争い」で、そういうときに使える小さな手順を書きました。今夜から使えます。</p>
-      <div class="core"><p class="tag">今日の芯</p><p>言い合いが続いたら、鍵の言葉を禁じて言い直します。割れている文が残らなければ、争っていたのは言葉です。</p></div>`},
+      <div class="core"><p class="tag">今日の芯</p><p>言い合いが続いたら、鍵の言葉を禁じて言い直します。食い違う文が残らなければ、争っていたのは言葉です。</p></div>`},
     {html: `
       <p class="tag">節1</p>
       <h2>事実の争いと、<wbr>言葉の争い</h2>
@@ -198,51 +198,52 @@ ja: {
       <p>週末にのんびり本を読んでいることは、二人とも知っています。食い違っているのは、それを「休む」と呼ぶかどうかです。</p>
       <p>チャーマーズは、これを<strong>言葉の争い</strong>（verbal dispute）と呼びます。関わる事実では一致していて、ある語の使い方の違いだけから起きている争いです。語の違いが片づくと、争いも消えます。</p>
       <p>同じ文でも、どちらの争いにもなります。「この曲は長いか」で考えます。</p>
-      <ul><li>二人とも七分だと知っている。割れているのは「長い」という言葉</li><li>一人が四分だと思い込んでいる。割れているのは事実</li></ul>`,
+      <ul><li>二人とも七分だと知っている。食い違っているのは「長い」という言葉</li><li>一人が四分だと思い込んでいる。食い違っているのは事実</li></ul>`,
      q: `<p>飼っている犬について、二人が言い合っています。一人は「もう大人の犬だ」、もう一人は「まだ子犬だ」と言います。</p>
       <p>次のことは、二人とも知っています。</p>
       <ul><li>生まれて十か月</li><li>体はもうほとんど大きくならない</li><li>まだよく跳ね回って遊ぶ</li></ul>
       <p>この言い合いは、どちらでしょうか。</p>`,
      choices: ['事実の争い', '言葉の争い'], answer: 2,
-     check: `<p>言葉の争いです。月齢も、体の大きさも、よく遊ぶことも、二人とも知っています。割れているのは、「大人の犬」という言葉をどこから使うかだけです。</p>`,
+     check: `<p>言葉の争いです。月齢も、体の大きさも、よく遊ぶことも、二人とも知っています。食い違っているのは、「大人の犬」という言葉をどこから使うかだけです。</p>`,
      note: '講義はここで止まり、「次へ」と言うまで進みません。本物の講義では、ここで疑問や、問題への異議を書いて返せます。'},
     {html: `
       <p class="tag">節2</p>
       <h2>その言葉を<wbr>禁じてみる</h2>
       <p>言ってはいけない言葉を決めて、物を説明する遊びがあります。「カレー」と言わずにカレーを説明すると、スパイス、ご飯、とろみ、といった言葉が出てきます。言葉を一つ取り上げると、中身が表に出てきます。</p>
       <p>チャーマーズは、これに近い手順で言葉の争いを見分けます。<strong>消去法</strong>（method of elimination）と呼ばれます。</p>
-      <ul><li>鍵の言葉と、それに近い言葉を禁じる</li><li>残った言葉で、二人が言い直す</li><li>まだ割れている文を探す</li></ul>
-      <p>割れている文が見つかれば、言葉だけの争いではありません。見つからなければ、言葉の争いです（「べき」や「意識」のような、少しの難しい例外を除きます）。</p>
-      <p>さっきの夏に当てます。「休む」を使わずに言うと、「週末はベランダで本を読んでいる」「この夏は旅行をしていない」になります。二人は、どちらの文にもうなずきます。割れている文は残りません。</p>`,
+      <ul><li>鍵の言葉と、それに近い言葉を禁じる</li><li>残った言葉で、二人が言い直す</li><li>まだ食い違う文を探す</li></ul>
+      <p>食い違う文が見つかれば、言葉だけの争いではありません。見つからなければ、言葉の争いです（「べき」や「意識」のような、少しの難しい例外を除きます）。</p>
+      <p>さっきの夏に当てます。「休む」を使わずに言うと、「週末はベランダで本を読んでいる」「この夏は旅行をしていない」になります。二人は、どちらの文にもうなずきます。食い違う文は残りません。</p>`,
      q: `<p>パン屋で買ったパンについて、二人が「このパンは焼きたてか」と言い合っています。</p>
       <p>まだ温かくてふわふわなことは、二人とも確かめました。</p>
       <ul><li>一人は、今朝作ったパンだと思っている</li><li>もう一人は、前の日のパンを温め直したものだと、店の人から聞いた</li></ul>
-      <p>「焼きたて」と「できたて」を使わずに言い直したとき、二人が割れている文は残るでしょうか。</p>`,
+      <p>「焼きたて」と「できたて」を使わずに言い直したとき、二人が食い違う文は残るでしょうか。</p>`,
      choices: ['残る', '残らない'], answer: 1,
-     check: `<p>消去法で言い直すと、「このパンは今朝作られた」という文が残ります。一人はうなずき、もう一人は首を振ります。温かさでは一致していても、いつ作られたかで割れています。これは、確かめに行ける事実です。</p>`},
+     check: `<p>消去法で言い直すと、「このパンは今朝作られた」という文が残ります。一人はうなずき、もう一人は首を振ります。温かさでは一致していても、いつ作られたかで食い違っています。これは、確かめに行ける事実です。</p>`},
     {html: `
-      <p class="tag">一週間後</p>
+      <p class="tag">次の日</p>
       <h2>同じ概念が、<wbr>戻ってくる</h2>
-      <p>実際の講座では、その日の講義はここで終わりました。この概念は、第11回と第12回に、場面を変えて戻ってきました。一週間後の第15回には、この問題で戻ってきました。手順の名前は、もう書いてありません。</p>`,
-     q: `<p>二人が「このかばんは重いか」と言い合っています。中身も、重さが3キロであることも、二人とも知っています。</p>
-      <p>「重い」と、それに近い「重たい」「ずっしり」を使わずに、二人が言い直します。</p>
-      <p>言い直したあとも、二人の意見が分かれる文は残るでしょうか。</p>`,
-     choices: ['残る', '残らない'], answer: 2,
-     check: `<p>「重い」とそれに近い語を使わずに言うと、「このかばんは3キロある」になり、二人とも同意します。消去法で、言葉の争いと分かる形です。割れていたのは、「重い」という語をどこから使うかだけでした。</p>`,
-     note: 'ここで外れたら、実際の講座では、どの一手で止まったかを見立てて、場面を変えてまた出します。'},
+      <p>実際の講座では、その日の講義はここで終わりました。次の朝は「判断と測定」という別のテーマの回で、その中に、同じ概念がこの問題になって戻ってきました。</p>`,
+     q: `<p>山を歩けば、食べられるきのこを見分けられる人がいます。図鑑に載っている名前は、ほとんど知りません。</p>
+      <p>二人が、この人を「きのこに詳しい人」と呼べるかで言い合っています。見分けられることも、名前を知らないことも、二人とも知っています。</p>
+      <p>この言い合いは、どちらでしょうか。</p>`,
+     choices: ['事実の争い', '言葉の争い'], answer: 2,
+     check: `<p>言葉の争いです。「詳しい」を禁じて言い直すと、「見分けられるが、名前は言えない」になり、二人ともうなずきます。食い違っているのは、「詳しい」という言葉をどこから使うかだけです。</p>
+      <p>この概念は、一週間後にも、12月に入ってからも、場面を変えて戻ってきました。</p>`,
+     note: 'ここで外れたら、実際の講座では、どこで止まったかを見立てて、場面を変えてまた出します。'},
     {html: `
       <p class="tag">今日の引っかかり</p>
       <h2>「このモデルには<wbr>推論力がある」<wbr>「いや、ない」</h2>
-      <p>「推論力」「推論」「考える力」を禁じて、二人に言い直してもらいます。まだ割れている文が残るとしたら、それはどんな文でしょうか。</p>
+      <p>「推論力」「推論」「考える力」を禁じて、二人に言い直してもらいます。まだ食い違う文が残るとしたら、それはどんな文でしょうか。</p>
       <p>講義の終わりには、学ぶ人の関心から選んだ問題を、答えを書かずに一つ置きます。</p>
       <p class="tag rule">この回の参考文献</p>
       <p class="note">David J. Chalmers <a href="https://consc.net/papers/verbal.pdf">「Verbal Disputes」</a>Philosophical Review 120巻4号、515〜566頁、2011年</p>
       <p class="tag rule">次は、あなたのテーマで</p>
       <div class="path"><h3>学びたいことで、一回だけ受ける</h3>
-        <p>Claude Code で、この二行を実行します。学びたいことを聞き、資料を読んで、短い講義を一つします。</p>
-        <pre>/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
-/unwritten-textbook:try</pre>
-        <button type="button" class="btn sub" data-copy></button></div>
+        <p>ウェブのページを開ける AI アシスタントに、これを貼ります。学びたいことを聞き、資料を読んで、短い講義を一つします。</p>
+        <pre>https://raw.githubusercontent.com/shimo4228/unwritten-textbook/main/plugin/skills/try/SKILL.md を読んで、そこに書かれたお試しの講義を届けてください。</pre>
+        <button type="button" class="btn sub" data-copy></button>
+        <p class="note">Claude Code なら<a href="${REPO}/blob/main/README.ja.md#まず一回だけ試す">プラグイン</a>でも受けられます。</p></div>
       <div class="path"><h3>毎朝届くようにする</h3>
         <p>自分の非公開リポジトリに、自分の講座を作ります。概念は、身につくまで戻ってきます。</p>
         <a class="btn" href="${REPO}/blob/main/README.ja.md#始め方">始め方を見る</a></div>

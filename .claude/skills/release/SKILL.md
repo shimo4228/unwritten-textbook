@@ -20,7 +20,7 @@ Not done inside the night run or the morning run. Done only when the learner ask
 4. Run python3 -m unittest discover -s tools -p "test_*.py". If it does not pass, stop here and fix it
 5. Run python3 tools/engine.py check. If words to be masked remain, move those lines from the engine to learner/ or CURRICULUM.md, or change the wording. If you find a new proper name, add it to learner/public-copy-names.txt or learner/release-deny.txt
 6. Commit and push everything so far as in "Writing to main (main に書き込むとき)"
-7. Read the destination's history since the previous version: git log v<previous version>..HEAD in the public repository's working tree (「本体の公開」 under 「置き場所」 in learner/profile.md; clone it if there is none). If there are commits other than version commits (titles that are not 「v<版>」), pull them into this repository first, in the same direction as 3–4 of "Pulling in a new version (新しい版を取り込む)", add a line under 「未公開」 in CHANGELOG.md, and redo from 1. Export overwrites the destination's engine files and deletes the ones not in this repository's list, so a change made only there would be lost
+7. Read the destination's history since the previous version: git log v<previous version>..HEAD in the public repository's working tree (「本体の公開」 under 「置き場所」 in learner/profile.md; clone it if there is none). If there are commits other than version commits (titles that are not 「v<版>」), bring the changes of those commits into this repository first, commit by commit (git show <commit> in the public repository; engine.py update is not for this, because it would overwrite what is not yet released here), add a line under 「未公開」 in CHANGELOG.md, and redo from 1. Export overwrites the destination's engine files and deletes the ones not in this repository's list, so a change made only there would be lost
 8. Run python3 tools/engine.py export <the public repository's working tree>. The public repository is in 「本体の公開」 (publishing the engine) under 「置き場所」 (locations) in learner/profile.md. If there is no working tree, clone it
 9. Read every one of the 「変わったファイル」 (changed files) that the tool outputs at the end. The tool checks only the words in the lists, so check here by eye that none of the learner's personal matters, quotations from dialogues, or talk of research not yet published has got into the engine. If any has, do not commit in the destination; fix the source and redo from 5
 10. Show the learner the changes (that version's section in CHANGELOG.md) and the result of reading in 9, and ask whether it may be released. Publishing cannot be undone, so wait for the reply
@@ -29,9 +29,8 @@ Not done inside the night run or the morning run. Done only when the learner ask
 
 ## Pulling in a new version (新しい版を取り込む)
 
-1. Clone the published engine outside this repository, or pull it if it is already there
-2. In the published engine's CHANGELOG.md, read the sections for versions after the current VERSION. If there is a 「取り込むとき」, show those steps to the learner
-3. Run python3 tools/engine.py update <the published engine's working tree>
-4. Read git diff. If rules you changed through your own "Changing the rules (決まりを変えるとき)" (those with origins written in docs/origins/) have been overwritten, decide with the learner whether to put that change in again on top of the new version, or to switch to the new version's rule
-5. Do the steps in 「取り込むとき」
-6. Run python3 -m unittest discover -s tools -p "test_*.py", and if it passes, commit and push as in "Writing to main (main に書き込むとき)"
+1. Run python3 tools/engine.py update. It fetches the published engine by itself (or give the path of a checkout you already have)
+2. If it stops and lists files changed in this repository, nothing has been written yet. For each file, read what was changed and why (git log, docs/origins/), and decide with the learner whether to put that change in again on top of the new version, or to switch to the new version's rule. Then run it again with --overwrite, and put back what was decided to keep. A change that holds only for this learner goes into learner/ or CURRICULUM.md, where updates do not reach
+3. In CHANGELOG.md, read the sections for the versions between the old VERSION and the new one. Tell the learner in their language what changed for them, and do the steps in 「取り込むとき」 (When updating) with them
+4. Read git diff. If it said that the changes could not be checked, look here for rules changed in this repository that were overwritten, and treat them as in 2
+5. Run python3 -m unittest discover -s tools -p "test_*.py" (it needs pip install -r tools/requirements.txt), and if it passes, commit and push as in "Writing to main (main に書き込むとき)"

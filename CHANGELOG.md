@@ -4,7 +4,39 @@
 
 版の番号は 0.x.y です。x は、使っている人が自分の設定（learner/、CURRICULUM.md）や定期実行を直す必要がある変更で上げ、y は、取り込むだけで済む変更で上げます。直す必要があるときは、その版の「取り込むとき」に手順を書きます。
 
+Each version has a short English summary under "In English". Steps you must take yourself are under "When updating". Your agent can tell you the rest in your language.
+
 ## 未公開
+
+## 0.3.2　2026-12-22
+
+- 始め方を二段に分けた（skill: setup）。三つだけ聞いて、残りは既定の値で書き、すぐ最初の講義を届ける。ほかの質問と定期実行は講義のあとに回し、途中で終えても、もう一度「はじめる」と言えば続きから始まる。学ぶ環境に合わせて緩める決まりは、本体を直さずに learner/profile.md に書く
+- お試しの講義（skill: try）の終わりに、自分の講座へ貼れるまとめを渡す。プラグインの無いエージェントにも、アドレスを渡せば届けられる形にした
+- python3 tools/engine.py update だけで、公開された新しい版を取り込めるようにした。このリポジトリで直した本体のファイルがあれば、何も書かずに止まって並べる（上書きは --overwrite）
+- engine.py check の伏せる語の検査を HTML にも広げた。本体を公開しない人のリポジトリでは、この検査をしない（名前が本体の語と重なって CI が落ちていた）
+- 講座のリポジトリでは、記録だけの push で CI を走らせない
+- SCHEDULE.md に、定期実行を置かない使い方、休み方とやめ方、claude.ai のプロジェクトでの手順を足した。朝の指示文に「Write to main」を足し、夜の実行は寝る時刻に関わらず22時以降に置くと書いた
+- README と GUIDE の始め方を書き直し、費用、答えの行き先、止め方を始める前に読めるようにした。英語の GUIDE の合図の言葉を英語にした
+- 英語で読める講義の全文とノートを一つ置いた（examples/author/en/）
+- 見本の説明を直した（見出しは learner/labels.json の形で書く）。tools/labels.py init は learner/ が無くても動く。夜の実行の前の最初の講義では、復習の件数の行と、出す図の無いときの断りを出さない
+- README の例を、かばんの問題の書き写しから、講義の画面の画像三枚（始まり、答え合わせ、次の日に戻ってきた問題）に替えた。体験ページの三問目、カバー、共有用の画像も、きのこの問題に替えた。画像は assets/shoot.js で撮り直せる。GUIDE の見本の問題も替えた
+- 手で頼んだ夜の仕事が昼でもその日の日付で動くようにし、「仕込んで」は台帳と期日の問題を先に済ませる順にした。台帳の行の形と、prep/review.md が無いときの作り方を書いた
+- 日本語の GUIDE に、スマホで受ける手順と休み方を足した。英語の地図の凡例の重なりを直した
+
+In English
+
+- Setup now asks three things and goes straight to the first lesson. The remaining settings and the scheduled runs come after it
+- The trial lesson ends with a summary you can paste into your own course, and works in any assistant that can open its address
+- `python3 tools/engine.py update` fetches the new version by itself, and stops before overwriting rules you changed
+- SCHEDULE.md covers working without scheduled runs, pausing, stopping, and the steps for a claude.ai project
+- The README shows a real lesson on the lesson screen instead of a transcript, and the demo's third question and the covers changed with it
+- "Tidy up the records" and "prep it" work at any hour, and in the right order
+- Every phrase in the English GUIDE is in English, and one full lesson with its note can be read in English
+
+When updating (this once)
+
+- Your version still has the old update command. Clone https://github.com/shimo4228/unwritten-textbook outside your repository and run `python3 tools/engine.py update <path to the clone>`. From the next version on, the path is not needed
+- If you set up the morning run yourself with the prompt in SCHEDULE.md, add "Write to main." to it
 
 ## 0.3.1　2026-12-22
 
@@ -26,6 +58,12 @@
 
 - examples/roles.md を learner/roles.md に写し、値を自分の「学ぶ環境」「届ける言語」とテーマに合わせて英語で書き替える。python3 tools/roles.py check が ok を出すまで直す（無いと、確かめ役の型に <受ける人:…> が空のまま残る）
 
+In English: who the checking roles read in place of is now a setting. A trial lesson with no setup was added.
+
+When updating
+
+- Copy examples/roles.md to learner/roles.md, and rewrite the values in English to fit your learning environment, language and themes. Repeat until `python3 tools/roles.py check` prints ok
+
 ## 0.2.2　2026-12-20
 
 - 英語を先にした。README.md と GUIDE.md が英語、日本語は README.ja.md と GUIDE.ja.md（前の README.en.md と GUIDE.en.md は無くなった）
@@ -45,6 +83,12 @@
 取り込むとき
 
 - python3 tools/labels.py check を走らせ、知らせてくる二つの鍵（phrase.next、phrase.next_short）を、自分の言語で learner/labels.json に足す
+
+In English: a lesson now stops after each answer check until you say "next".
+
+When updating
+
+- Run `python3 tools/labels.py check`, and add the two keys it reports (phrase.next and phrase.next_short) to learner/labels.json in your language
 
 ## 0.1.0　2026-12-19
 

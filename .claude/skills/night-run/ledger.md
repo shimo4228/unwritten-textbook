@@ -4,7 +4,7 @@ Update the theme ledger prep/<theme>.md and the event record prep/recall.jsonl, 
 
 ## Ledger (台帳)
 
-Match the format of the existing ledgers (e.g. prep/B.md). For a theme that has no ledger yet, run python3 tools/ledger.py outline on an existing ledger to see the order of headings, and make it with the same order (if no theme has a ledger, make it in the order of the headings below). Do not read the whole ledger. Print the headings and the heads of the bullets with python3 tools/ledger.py outline <theme>, read only the lines to be added to, and add. Read the notes that changed since the commit in the ledger's frontmatter, including those of other themes, add the main-actor concepts of newly delivered lessons, and move the results into the records (「出来事の記録」 (event record) below).
+Match the format of the existing ledgers (e.g. prep/B.md). In 「復習」, each lesson is a heading 「### <lesson>」 and each concept is one line under it, 「- <concept name>　通ったとする形　<the form>」 with full-width spaces; the tools read this line. For a theme that has no ledger yet, run python3 tools/ledger.py outline on an existing ledger to see the order of headings, and make it with the same order (if no theme has a ledger, make it in the order of the headings below). Do not read the whole ledger. Print the headings and the heads of the bullets with python3 tools/ledger.py outline <theme>, read only the lines to be added to, and add. Read the notes that changed since the commit in the ledger's frontmatter, including those of other themes, add the main-actor concepts of newly delivered lessons, and move the results into the records (「出来事の記録」 (event record) below).
 
 There are four sections.
 

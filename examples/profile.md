@@ -4,7 +4,7 @@ CLAUDE.md loads this document and treats it as part of itself. When the engine (
 
 The contents of this template are an example of someone who studies on a commuter train with only a smartphone. Rewrite them to describe yourself in the dialogue of skill: setup.
 
-The learner writes the contents in their own language. Keep the section headings and the line-leading keys (such as 「- 名前　」 and 「- 時間帯　」) in Japanese as they are, because the engine and the tools match them; the English in parentheses and inside the placeholders is only a gloss.
+The contents are written in the learner's own language. The section headings and the line-leading keys (such as 「- 名前　」 and 「- 時間帯　」) are shown here in their Japanese forms; write them in the forms of learner/labels.json (for English: "## Learner", "- Time zone　Europe/Berlin"). The tools read those forms. The English in parentheses and inside the placeholders is only a gloss.
 
 ## 学習者 (the learner)
 

@@ -5,7 +5,9 @@
     python3 tools/engine.py list                 本体のファイルを一行ずつ出す
     python3 tools/engine.py check                本体に、学習者の名前や私的な語が残っていないかを確かめる
     python3 tools/engine.py export <写し先>      本体を、公開リポジトリの作業ツリーへ写す（版を出すとき）
-    python3 tools/engine.py update <公開の本体>  公開された本体の作業ツリーから、新しい版をこのリポジトリへ取り込む
+    python3 tools/engine.py update [<公開の本体>] [--overwrite]
+                                                 公開された本体の新しい版を、このリポジトリへ取り込む。
+                                                 場所を書かなければ、公開リポジトリ（PUBLISHED）を一時の場所に clone して使う
 
 本体のファイルは tools/engine_files.txt の一覧で決まる。一覧に無いファイル（学習者の設定
 learner/ と CURRICULUM.md、記録 notes/ lessons/ prep/ logs/ docs/、evals/ の材料と結果）は、どちらの向きでも
@@ -24,7 +26,12 @@ tools/engine_files.txt が指していたファイルだけ）。commit、タグ
 標準出力の最後に、変わったファイルを一行ずつ出す。呼び出した側が、それを読んでから commit する。
 
 update は export の逆向きで、同じ決まりで写す。伏せる語の確かめはしない（公開された本体が元なので）。
-取り込んだあと、git diff で自分が変えた決まりとぶつかっていないかを読む。
+写す前に、いまの版のタグ（v<版>）の中身と手元の本体を比べ、手元で直したファイルがあれば、一覧を出して
+何も書かずに止まる（exit 3）。上書きしてよければ --overwrite を付ける。上書きした直しは git の履歴に残る。
+タグが無くて比べられないときは、そう書いて取り込む。update の出力は、どの言語の学習者にも見せるので英語にする。
+
+check は、伏せる語の検査を learner/release-deny.txt のある所（本体を公開する人のリポジトリ）でだけする。
+本体を使うだけの人のリポジトリでは、名前が本体の語とたまたま重なっても落とさない。export では必ず検査する。
 """
 from __future__ import annotations
 
@@ -32,6 +39,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,7 +47,8 @@ LIST_FILE = Path("tools") / "engine_files.txt"
 PRIVATE_PREFIXES = ("learner/", "CURRICULUM.md", "notes/", "lessons/", "prep/", "logs/", "docs/", "evals/")
 # evals/ のうち、本体に入るのは使い方の文書だけ。材料と結果は学習者の記録。
 PUBLIC_EXCEPTIONS = ("evals/README.md",)
-TEXT_SUFFIXES = {".md", ".py", ".txt", ".json", ".yml", ".yaml", ".svg", ".toml", ""}
+TEXT_SUFFIXES = {".md", ".py", ".txt", ".json", ".yml", ".yaml", ".svg", ".toml", ".html", ".css", ".js", ""}
+PUBLISHED = "https://github.com/shimo4228/unwritten-textbook.git"
 ARROW = "->"
 
 
@@ -158,18 +167,67 @@ def copy_engine(src: Path, dest: Path) -> list[str]:
     return changed
 
 
+def edited_here(root: Path, published: Path) -> list[str] | None:
+    """root の本体のうち、今の版のタグの中身から変わっているファイル。タグが無ければ None。"""
+    version_file = root / "VERSION"
+    if not version_file.exists():
+        return None
+    tag = f"v{version_file.read_text(encoding='utf-8').strip()}"
+    git = ["git", "-C", str(published)]
+    if subprocess.run([*git, "rev-parse", "-q", "--verify", f"refs/tags/{tag}"], capture_output=True, check=False).returncode:
+        return None
+    edited = []
+    for rel in engine_files(root):
+        shown = subprocess.run([*git, "show", f"{tag}:{rel.as_posix()}"], capture_output=True, check=False)
+        path = root / rel
+        here = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+        if shown.returncode == 0 and shown.stdout != here:
+            edited.append(str(rel))
+    return edited
+
+
+def update(root: Path, published: Path, overwrite: bool) -> int:
+    if not (published / LIST_FILE).exists():
+        print(f"Not a checkout of the published engine ({LIST_FILE} is missing): {published}")
+        return 2
+    bad = private_paths(engine_files(published))
+    if bad:
+        print("Stopped. Nothing was written. The published list contains the learner's own files:")
+        print("\n".join(bad))
+        return 1
+    edited = edited_here(root, published)
+    if edited is None:
+        print("The tag of your current version was not found, so files you changed yourself could not be checked. Read git diff afterwards")
+    else:
+        edited = [f for f in edited if not (published / f).exists() or not same_file(published / f, root / f)]
+    if edited and not overwrite:
+        print("Stopped. Nothing was written. These engine files were changed in this repository, and the new version would overwrite them:")
+        print("\n".join(edited))
+        print("Decide for each whether to keep your change. To take the new version, run again with --overwrite, then put back what you keep")
+        return 3
+    version_file = root / "VERSION"
+    before = version_file.read_text(encoding="utf-8").strip() if version_file.exists() else "none"
+    changed = copy_engine(published, root)
+    print(f"Updated from {before} to {version_file.read_text(encoding='utf-8').strip()}")
+    print("Changed files")
+    print("\n".join(changed) if changed else "(none)")
+    print("Your settings, notes and records were not touched. Read the sections for the versions in between in CHANGELOG.md")
+    return 0
+
+
 def fail(messages: list[str]) -> int:
     print("止めました。写し先には触れていません")
     print("\n".join(messages))
     return 1
 
 
-def check(root: Path, need_version: bool) -> list[str]:
+def check(root: Path, need_version: bool, need_words: bool = False) -> list[str]:
     files = engine_files(root)
     problems = [f"一覧が学習者の設定か記録を含んでいます: {p}" for p in private_paths(files)]
     if not files:
         problems.append(f"{LIST_FILE} から本体のファイルが一つも見つかりません")
-    found = leaks(root, files, deny_words(root))
+    publisher = need_words or (root / "learner" / "release-deny.txt").exists()
+    found = leaks(root, files, deny_words(root)) if publisher else []
     if found:
         problems += ["伏せる語が本体に残っています"] + [f"  {line}" for line in found]
     if need_version:
@@ -199,10 +257,18 @@ def main(argv: list[str]) -> int:
             return 1
         print(f"本体のファイル {len(engine_files(ROOT))}、伏せる語の残り 0")
         return 0
-    if len(argv) != 3:
+    args = [a for a in argv[2:] if a != "--overwrite"]
+    if command == "update" and not args:
+        with tempfile.TemporaryDirectory() as tmp:
+            published = Path(tmp) / "engine"
+            if subprocess.run(["git", "clone", "-q", PUBLISHED, str(published)], check=False).returncode:
+                print(f"Could not clone {PUBLISHED}")
+                return 2
+            return update(ROOT, published, "--overwrite" in argv)
+    if len(args) != 1:
         print(__doc__)
         return 2
-    other = Path(argv[2]).resolve()
+    other = Path(args[0]).resolve()
     if not (other / ".git").exists():
         print(f"git の作業ツリーではありません: {other}")
         return 2
@@ -210,7 +276,7 @@ def main(argv: list[str]) -> int:
         print("相手が、このリポジトリと同じです")
         return 2
     if command == "export":
-        problems = check(ROOT, need_version=True)
+        problems = check(ROOT, need_version=True, need_words=True)
         if problems:
             return fail(problems)
         changed = copy_engine(ROOT, other)
@@ -218,19 +284,7 @@ def main(argv: list[str]) -> int:
         print(f"版 {version} を写しました。本体のファイル {len(engine_files(ROOT))}、伏せる語の残り 0")
         report(changed)
         return 0
-    # update
-    if not (other / LIST_FILE).exists():
-        print(f"公開された本体の作業ツリーではありません（{LIST_FILE} が無い）: {other}")
-        return 2
-    bad = private_paths(engine_files(other))
-    if bad:
-        return fail([f"相手の一覧が、学習者の設定か記録の場所を含んでいます: {p}" for p in bad])
-    before = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "なし"
-    changed = copy_engine(other, ROOT)
-    after = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    print(f"版 {before} から {after} へ取り込みました")
-    report(changed)
-    return 0
+    return update(ROOT, other, "--overwrite" in argv)
 
 
 if __name__ == "__main__":

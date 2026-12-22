@@ -6,25 +6,18 @@ This continues the [README](README.md): the setup steps, daily use, how it diffe
 
 You need
 
-- An AI agent that supports scheduled runs, with a usage allowance. The author uses Claude Code on a paid plan
-- A private GitHub repository. Notes contain personal remarks, so keep it private
-- Python 3.11 or later where the nightly run executes
+- An AI coding agent. The author uses Claude Code
+- A private GitHub repository. Your notes will contain personal remarks, so keep it private
+- Python 3.11 or later where the night's work runs. The agent installs the packages itself
 
 Steps
 
-1. Create your own private repository from this one with "Use this template", or with `gh repo create my-course --template shimo4228/unwritten-textbook --private --clone`
-2. Open it with your agent and say 「はじめる」 (start)
-3. Answer the questions: what you want to learn and why, where you are stuck, your study setting, and what kind of examples you like. If you cannot yet put what you want to learn into words, the agent reads the places you allow (past conversations, repositories, folders) and proposes candidate themes. You choose
-4. The agent researches the theme and proposes a curriculum cut into segments. You add, remove and reorder
-5. Set up three scheduled runs (morning lesson, nightly records and review, nightly lesson prep). [SCHEDULE.md](SCHEDULE.md) has the steps per agent
-6. Say 「次の回」 (next lesson) to begin
-
-To check only the tools:
-
-```bash
-pip install -r tools/requirements.txt
-python3 -m unittest discover -s tools -p "test_*.py"
-```
+1. Create your own private repository with [Use this template](https://github.com/new?template_name=unwritten-textbook&template_owner=shimo4228&visibility=private), or with `gh repo create my-course --template shimo4228/unwritten-textbook --private --clone`
+2. Open it with your agent and say "start". To study on a phone, open it in a claude.ai project from the beginning ([the steps](SCHEDULE.md#claude-code-a-claudeai-project))
+3. Answer three questions: what you want to learn, where you stand, and where you will study. If you took the trial lesson, paste its summary here. If you cannot yet put what you want to learn into words, the agent reads the places you allow (past conversations, repositories, folders) and proposes themes. You choose
+4. The agent researches the theme and shows a plan cut into spans. You add, remove and reorder
+5. The first lesson begins
+6. After it, the agent asks what to change now that you have taken one, and offers the scheduled runs (morning lesson, nightly records and review, nightly lesson prep). If you stop here, say "start" again another day and it picks up from this step
 
 ## What the agent does, what you decide
 
@@ -44,32 +37,37 @@ It does not run for a passive learner. The setup dialogue asks what you want to 
 |---|---|
 | Morning | The day's lesson arrives. You read a section and answer one question, and repeat. After each answer check it stops, and goes on when you say "next" |
 | Any time | Review mode gives you the concepts that are due that day |
-| When misses repeat | Weak-spot mode rebuilds one concept with questions split into single steps |
+| When misses repeat | Weakness mode rebuilds one concept with questions split into single steps |
 | Night (unattended) | The dialogue becomes notes, each concept gets its next due date, and tomorrow's lesson is prepared |
 
-A question looks like this (a sample, translated):
+A question looks like this (from lesson 6 of "Getting work to readers", translated):
 
-> **Question 1**
+> **Question 2**
 >
-> A family tracked how well the house was being tidied by the number of rubbish bags put out each week.
-> When they decided that whoever put out the most bags would choose the weekend menu, half-empty bags started to appear.
+> A friend sent you this paragraph.
 >
-> Which is true of the bag count now?
+> "The bookshop by the station has the best selection in town. The staff are kind, and there are seats where you can read. But it closes for good next month."
 >
-> 1. It tells them less than before about how well the house is being tidied
-> 2. It tells them as much as before about how well the house is being tidied
+> What is someone reading in a hurry likely to take this paragraph to be **about**?
+>
+> 1. That the bookshop by the station is a shop with a good selection
+> 2. That the bookshop by the station is closing next month
 
-Seven phrases drive it.
+(The answer is 1. Readers decide what a paragraph is about from its first sentence.)
+
+Seven phrases drive it. They need not be exact, and in another language you say them in that language.
 
 | You say | What happens |
 |---|---|
-| 次の回 | The next lesson starts |
-| 次へ (or t) | After an answer check, the next question or the next section is given |
-| 復習モード | The concepts that are due are asked |
-| 弱点克服モード | A concept you keep missing is rebuilt from one step |
-| 地図を見せて | A picture of retention per concept is shown |
-| ノートにして | The dialogue of that lesson is written up as a note |
-| 問いを掘りたい | You explore the open questions that have accumulated, against your own interests |
+| next lesson | The next lesson starts |
+| next (or n) | After an answer check, the next question or the next section is given |
+| review mode | The concepts that are due are asked |
+| weakness mode | A concept you keep missing is rebuilt from one step |
+| show me the map | A picture of retention per concept is shown |
+| make it a note | The dialogue of that lesson is written up as a note |
+| I want to dig into a question | You explore the open questions that have accumulated, against your own interests |
+
+Without the night runs, two more do their work by hand after you study: "tidy up the records", then "prep it".
 
 ## What the author studies
 
@@ -80,12 +78,12 @@ It suits fields where you move between a handful of papers and your own question
 | Judgment and measurement | Clinical versus statistical prediction, noise, tacit knowledge, Goodhart's law | 20 |
 | Probability and information theory | Surprisal, entropy, cross-entropy, KL divergence | 20 |
 | Conceptual engineering | Chalmers's survey, verbal disputes, essentially contested concepts | 20 |
-| Reading Laukkonen | Three papers on consciousness and active inference, separating what the formulas support from what is analogy | 8 |
-| Getting work to readers | Why people pass things on, how things spread | 4 |
+| Reading Laukkonen | Three papers on consciousness and active inference, separating what the formulas support from what is analogy | 10 |
+| Getting work to readers | What readers pay attention to, where to put what matters | 6 |
 | Reading formulas | Practice in reading Σ, the conditional bar and expectation as sentences | 9 |
 | Reading interpretability research | Tracing circuits, what models say about themselves | upcoming |
 
-None of these has a single textbook that would do. Three lessons that were actually delivered are in [examples/author/](examples/author/) with their full text and notes (conceptual engineering, KL divergence, and a paper-reading lesson), together with the whole curriculum. All 80-odd lessons are in [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) (in Japanese). If you carry themes of about this size, you can start in the same way.
+None of these has a single textbook that would do. One lesson and its note can be read in English: [The first sentence decides what a paragraph is about](examples/author/en/F-06.md). Three more are in [examples/author/](examples/author/) in Japanese (conceptual engineering, KL divergence, and a paper-reading lesson), together with the whole curriculum. All 80-odd lessons are in [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) (in Japanese). If you carry themes of about this size, you can start in the same way.
 
 ## How it differs from other tools
 
@@ -115,7 +113,7 @@ The system combines three findings that are well established in research on lear
 
 - Practising retrieval is retained longer than rereading (Roediger & Karpicke, 2006)
 - Spaced repetition is retained better than massed repetition (Cepeda et al., 2006)
-- Instruction fitted to one person works better than classroom teaching (VanLehn, 2011; the effect size of human tutoring is about 0.79)
+- Instruction fitted to one person works better than studying the same content without a tutor (VanLehn, 2011; the effect size of human tutoring is about 0.79)
 
 The effect of this system itself has not been measured. One person has used it, and there is no comparison. What can be said is that it lets you keep up a well-supported way of studying without the work of making cards. The thinking behind it is in [APPROACH.md](APPROACH.md).
 
@@ -123,16 +121,20 @@ The effect of this system itself has not been measured. One person has used it, 
 
 - The rules about the form of a question were hardened in the strictest setting: a phone only, no notebook, 30 minutes. A question that works there works on a computer and in a spare few minutes too. You describe your own setting in the setup dialogue. The checking roles read your lessons as you would; who you are for them (where you read, your language, what you know) is a few lines in learner/roles.md, written in the setup dialogue
 - Claude Code is the best-tested agent. For other agents you write one page that maps the system's roles to that agent's tools ([examples/runtimes/](examples/runtimes/))
-- The nightly run reads and writes a good deal every night and uses your agent allowance
+- The night runs read and write a good deal and use your agent allowance. The author's two, covering several themes, usually take about 20 minutes each, and up to an hour and a half after a long day of review. Fewer themes mean less work. To see the usage first, begin without them
+- The night runs save their work only when they start between 22:00 and 04:00 in your time zone. They are unattended, so set them inside those hours whatever time you go to bed
+- The author's own lessons are in Japanese. English has been checked through setup, the first lesson and the first night. If the wording in your language reads oddly, say so in the lesson, and [open an issue](https://github.com/shimo4228/unwritten-textbook/issues) if it is the system's doing
 - The agent writes directly to the main branch of your repository
 
 ## Updating to a new version
 
-The rules and tools (the engine) are separate from your settings and records. With a checkout of the published engine at hand, one line brings in a new version. It does not touch learner/, CURRICULUM.md, your notes or your records.
+The rules and tools (the engine) are separate from your settings and records. One line brings in a new version. It does not touch learner/, CURRICULUM.md, your notes or your records.
 
 ```bash
-python3 tools/engine.py update <path to a checkout of the published engine>
+python3 tools/engine.py update
 ```
+
+If you changed the rules yourself, it stops before writing anything and lists the files. Or tell your agent "bring in the new version", and it reads what changed, settles those files with you, and does the rest.
 
 Changes per version are in [CHANGELOG.md](CHANGELOG.md).
 

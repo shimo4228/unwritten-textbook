@@ -94,6 +94,7 @@ def main(argv: list[str]) -> int:
             raise SystemExit("init takes ja or en. For another language, init en and translate every value")
         if LEARNER.exists():
             raise SystemExit(f"{LEARNER} already exists")
+        LEARNER.parent.mkdir(exist_ok=True)
         LEARNER.write_text(json.dumps(initial(argv[2]), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(LEARNER)
         return 0

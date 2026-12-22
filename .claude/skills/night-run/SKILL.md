@@ -31,9 +31,9 @@ How to draw figures and convert them to PNG is in [figure-rules.md](figure-rules
 
 ## Real run and tonight's date (本番と今夜の日付)
 
-Check today's date and time in the learner's time zone (learner/profile.md). A run that starts between 22:00 and 04:00 the next day in that time zone is a real run (some nights the trigger fires late). If the learner asks in conversation for something like 「記録を整えて」 ("tidy up the records"), do only the stage that puts the records in order; for something like 「写しを更新して」 ("update the copy"), only the public-copy stage; for something like 「仕込んで」 ("prep it"), only the prep (items 1 to 10 of prep.md); each as a real run. Anything else is a trial run.
+Check today's date and time in the learner's time zone (learner/profile.md). A run that starts between 22:00 and 04:00 the next day in that time zone is a real run (some nights the trigger fires late). If the learner asks in conversation for something like 「記録を整えて」 ("tidy up the records"), do only the stage that puts the records in order; for something like 「写しを更新して」 ("update the copy"), only the public-copy stage; for something like 「仕込んで」 ("prep it"), only the prep (prep.md: items 6 to 8 first, then 1 to 5, then 9 and 10, because the next lesson's core is cut from the ledger those items update); each as a real run. Anything else is a trial run.
 
-Tonight's date is the date of the day the real run started. A real run that starts after midnight is treated as the previous day's night, and the previous day's date is tonight's date. Use tonight's date as the "today" from which due dates are counted, and as the date written in notes and ledgers.
+Tonight's date is the date of the day the real run started. A real run that starts after midnight is treated as the previous day's night, and the previous day's date is tonight's date. For work asked for in conversation at any other hour, tonight's date is today's date. Use tonight's date as the "today" from which due dates are counted, and as the date written in notes and ledgers.
 
 ## Splitting work among workers (担当に分けるとき)
 

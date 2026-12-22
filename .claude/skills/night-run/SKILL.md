@@ -10,13 +10,13 @@ origin: shimo4228
 
 Done every night, split into two scheduled runs. The two are separate sessions and cannot see each other's context. The only thing passed between them is the files pushed to main. The procedure is in a file for each stage; on entering a stage, read that whole file. Push after finishing each stage before entering the next, so that if the run stops partway, everything up to that point is kept.
 
-The records-and-review session (scheduled for 22:30)
+The records-and-review session (the earlier nightly run; the times are in 「定期実行」 in learner/runtime.md)
 
 1. Turn the dialogue records into notes. [records.md](records.md)
 2. Update the public copy. [public-copy.md](public-copy.md)
 3. Of the prep ([prep.md](prep.md)), do item 6, the ledger and the event record ([ledger.md](ledger.md)), item 7, the due questions ([due-questions.md](due-questions.md)), and item 8, the question bundles, and push in item 10. Read only these four items of prep.md
 
-The lesson session (scheduled for 23:30)
+The lesson session (the later one)
 
 1. Before starting, check that the date in 「に作った」 ("made on") on the top line of prep/due.md is tonight's date. If it is not, the records-and-review session has not finished up to the ledger. Do not make lesson plans; write this in the final report and end. The next lesson's core cannot be cut without that day's records and ledger. The morning run delivers as best it can even without a lesson plan
 2. Using items 1 to 5 of the prep ([prep.md](prep.md)), make the lesson plan for each theme's next lesson, do the retrospective in item 9, and push in item 10. Do not do items 6, 7 and 8. Do not touch the records or the public copy either
@@ -25,7 +25,7 @@ Which session it is is written in the words that start the run. A scheduled run 
 
 The split exists so that the lesson plans and the due questions do not read each other, and both read only the records and ledgers put in order that night. Putting the material for both into one context does not fit (docs/origins/night-run.md).
 
-The instruction templates for the checking roles are [verify.md](verify.md) and [solve-draft.md](solve-draft.md), used in item 5 of the prep; [cold-read.md](cold-read.md), used in items 5 and 7; and [solve.md](solve.md), used in item 7.
+The instruction templates for the checking roles are [verify.md](verify.md) and [solve-draft.md](solve-draft.md), used in item 5 of the prep; [cold-read.md](cold-read.md), used in items 5 and 7; [read-through.md](read-through.md), used in item 5; and [solve.md](solve.md), used in item 7.
 
 How to draw figures and convert them to PNG is in [figure-rules.md](figure-rules.md). When drawing a figure during a lesson, read only this file, and do not apply the distinction between real run and trial run.
 
@@ -37,7 +37,7 @@ Tonight's date is the date of the day the real run started. A real run that star
 
 ## Splitting work among workers (担当に分けるとき)
 
-When splitting work into a separate context (subagent), specify the model and have it read the file for that work's stage. Making a new lesson plan or remaking one, and writing the due questions, use the same model as the parent. Checking and updating an existing lesson plan uses the model one step up. Updating the ledger uses the light model; if the ledger does not fit in the context, use the model one step up. The cold reader uses the light model; do not have it read the stage file, and hand it only the instruction template in cold-read.md. The solver also uses the light model; hand only the instruction template in solve.md and the sheet with the answers removed, to two contexts. The verifier for the lesson plan draft, the first-taker and the read-through reader also use the light model; hand each only the instruction template in verify.md, solve-draft.md or read-through.md respectively. The checking roles (the verifier, the cold reader, the first-taker and the read-through reader for the lesson plan draft, and the cold reader and the solver for the due questions) are always put out to a separate context. They only return findings; the parent does the fixing. When changing a template, test it on the cases first (evals/README.md). Putting the records in order, and the evaluations added to the records, are not split off; the parent does them. Which models "the light model" and "the model one step up" are is in 「別の文脈とモデル」 (separate contexts and models) in learner/runtime.md. If it is not written, use the same model as the parent for all of them. In runs that cannot split work into a separate context, the parent performs each role itself, one at a time, following that role's template.
+When splitting work into a separate context (subagent), specify the model and have it read the file for that work's stage. Making a new lesson plan or remaking one, and writing the due questions, use the same model as the parent. Checking and updating an existing lesson plan uses the model one step up. Updating the ledger uses the light model; if the ledger does not fit in the context, use the model one step up. The cold reader uses the light model; do not have it read the stage file, and hand it only the instruction template in cold-read.md. The solver also uses the light model; hand only the instruction template in solve.md and the sheet with the answers removed, to two contexts. The verifier for the lesson plan draft, the first-taker and the read-through reader also use the light model; hand each only the instruction template in verify.md, solve-draft.md or read-through.md respectively. The checking roles (the verifier, the cold reader, the first-taker and the read-through reader for the lesson plan draft, and the cold reader and the solver for the due questions) are always put out to a separate context. They only return findings; the parent does the fixing. The templates hold slots <受ける人:…> for who the role reads in place of; hand the text printed by python3 tools/roles.py <template>, which fills them from learner/roles.md. When changing a template or a value in learner/roles.md, test it on the cases first (evals/README.md). Putting the records in order, and the evaluations added to the records, are not split off; the parent does them. Which models "the light model" and "the model one step up" are is in 「別の文脈とモデル」 (separate contexts and models) in learner/runtime.md. If it is not written, use the same model as the parent for all of them. In runs that cannot split work into a separate context, the parent performs each role itself, one at a time, following that role's template.
 
 ## Final report (最後の報告)
 

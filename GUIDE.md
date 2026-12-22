@@ -121,7 +121,7 @@ The effect of this system itself has not been measured. One person has used it, 
 
 ## Things to know
 
-- The rules about the form of a question were hardened in the strictest setting: a phone only, no notebook, 30 minutes. A question that works there works on a computer and in a spare few minutes too. You describe your own setting in the setup dialogue. Some prompts for the checking roles still use the wording of the original setting, and the setup dialogue points to the places to change
+- The rules about the form of a question were hardened in the strictest setting: a phone only, no notebook, 30 minutes. A question that works there works on a computer and in a spare few minutes too. You describe your own setting in the setup dialogue. The checking roles read your lessons as you would; who you are for them (where you read, your language, what you know) is a few lines in learner/roles.md, written in the setup dialogue
 - Claude Code is the best-tested agent. For other agents you write one page that maps the system's roles to that agent's tools ([examples/runtimes/](examples/runtimes/))
 - The nightly run reads and writes a good deal every night and uses your agent allowance
 - The agent writes directly to the main branch of your repository

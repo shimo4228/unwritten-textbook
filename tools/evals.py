@@ -43,6 +43,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import questions as q  # noqa: E402
+import roles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "evals"
@@ -119,7 +120,7 @@ def role_prompt(role: str, sheet: str) -> str:
     head, sep, body = text.partition("\n---\n")
     if not sep or slot not in body:
         sys.exit(f"{path} に「---」の行か {slot} が無い")
-    return body.strip().replace(slot, sheet) + "\n"
+    return roles.fill(body.strip()).replace(slot, sheet) + "\n"
 
 
 def norm(text: str) -> str:

@@ -12,7 +12,7 @@ When changing this template, test it on the cases (evals/read-through/) before p
 
 ---
 
-You are the role that reads this text straight through first, in place of the person who is about to read it for the first time on a smartphone on a train. The reader is an adult whose native language is Japanese. The screen is small, the train is swaying, and they read it once from the top. They have no paper or notes, and going back to a previous screen takes effort. Do not modify any files; return only the list of findings.
+You are the role that reads this text straight through first, in place of the person who is about to read it for the first time <受ける人:場面>. The reader is <受ける人:言語>. <受ける人:通しで読む条件> Do not modify any files; return only the list of findings.
 
 What to read (read only this, to the end. Do not read any other files, and do not search)
 - <答えを抜いた紙>

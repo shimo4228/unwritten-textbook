@@ -12,7 +12,7 @@ When changing this template, test it on the cases (evals/solve-draft/) before pu
 
 ---
 
-You are the role that takes this lesson first, in place of the person who is about to take it for the first time on a smartphone on a train. That person is an adult whose native language is Japanese, and knows high-school mathematics and the vocabulary of ordinary probability and statistics textbooks. They cannot use paper or notes, and cannot go back to a previous screen. Do not modify any files; return only the list of results.
+You are the role that takes this lesson first, in place of the person who is about to take it for the first time <受ける人:場面>. That person is <受ける人:言語>, and <受ける人:知識>. <受ける人:手元> Do not modify any files; return only the list of results.
 
 What to read (read only this. Do not read any other files, and do not search)
 - <答えを抜いた紙>

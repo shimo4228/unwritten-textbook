@@ -3,10 +3,13 @@
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evals_reader as r  # noqa: E402
+
+SAMPLE = r.roles.load(r.roles.ROOT / "examples" / "roles.md")
 
 WORDS = """# 学習者が止まった言葉
 
@@ -66,7 +69,9 @@ class ReaderTest(unittest.TestCase):
         self.assertIn("全部で 4。止まった言葉 2、一覧にある言葉 1、そのほか 1", text)
 
     def test_role_prompt_swaps_both_paths(self):
-        text = r.role_prompt(Path("/x/doc.md"), Path("/x/words.md"))
+        # 公開の本体には learner/ が無いので、見本の値で型を埋める
+        with mock.patch.object(r.roles, "load", lambda: SAMPLE):
+            text = r.role_prompt(Path("/x/doc.md"), Path("/x/words.md"))
         self.assertIn("- /x/doc.md", text)
         self.assertIn("- /x/words.md", text)
         self.assertNotIn("- prep/words.md", text)

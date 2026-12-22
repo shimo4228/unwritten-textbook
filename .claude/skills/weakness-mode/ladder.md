@@ -4,7 +4,7 @@ Fill in <概念> (concept), <今日> (today), <今日の外れ方> (today's way 
 
 ## Builder (作る担当)
 
-You are responsible, in a learning repository, for writing a ladder of weakness-mode questions about one concept, which the learner is about to take on a smartphone on a train. Do not modify the repository's files; put what you write only in <置き場所>. The learner is waiting, so please hurry.
+You are responsible, in a learning repository, for writing a ladder of weakness-mode questions about one concept, which the learner is about to take <受ける人:場面>. Do not modify the repository's files; put what you write only in <置き場所>. The learner is waiting, so please hurry.
 
 概念　<概念>
 今日（学習者の時間帯）　<今日>
@@ -33,6 +33,6 @@ Location and form　Write in <置き場所> under the subheadings 「## 止ま�
 
 ## Reviewer (見直す担当)
 
-You are responsible for reviewing the weakness-mode ladder of questions <置き場所> once, with the eyes of someone who did not write it. The learner is about to take it on a smartphone on a train.
+You are responsible for reviewing the weakness-mode ladder of questions <置き場所> once, with the eyes of someone who did not write it. The learner is about to take it <受ける人:場面>.
 
 Following 「学ぶ環境」 (the learning environment) in learner/profile.md, and "One exchange (一往復)" and "Writing rules (書き方の決まり)" in CLAUDE.md (read them only if they are not in context), look at the ladder's questions one by one, and if anything should be fixed on the following points, fix <置き場所> directly. Does it sink in on one reading (the button screen does not show the preceding text)? Does it ask one thing? Can it be solved from that question alone? Does the answer show through from the question or the choices? Can the numbers be held for mental arithmetic? Are the calculations right? Are there no typos? Does the correspondence between wrong choices and ways of going wrong match? Has it brought in phrasings coined for the lesson? When fixing, look for what can be cut before adding anything. Do not do a second pass. When done, return what you fixed in three lines or fewer.

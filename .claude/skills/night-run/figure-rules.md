@@ -12,7 +12,7 @@ Apply to figures for lessons (figures made in the prep, and figures drawn during
 - The typeface is Noto Sans CJK JP. Formulas may be set with matplotlib's mathtext, and a figure that adds marks or annotations to a formula may be drawn entirely in matplotlib
 - Take the words and numbers in a figure from the body text (in the prep, the lesson plan's draft). Do not add people's names, years or numerical values that are not there. The writing rules also apply to the text inside figures
 - Figures made in the prep go in prep/<lesson>/fig<n>.png (n is the order in which they appear in the body text), with the source file (.svg or .py) under the same name next to it. In the draft, write 「（図 fig<n>）」 (figure fig<n>) at the spot where the figure is shown. If there is one figure that shows the lesson's core best, name it core.png and write 「（図 core）」 (figure core) (it is shown as the previous lesson's figure at the start of the next lesson)
-- For know-how on drawing, read the agent's skill for drawing figures if it has one (artifact-diagramming for Claude). For size and text rules, this document takes precedence
+- For know-how on drawing, read the agent's skill for drawing figures if 「届ける道具」 or 「調べる道具」 in learner/runtime.md names one. For size and text rules, this document takes precedence
 - The retention maps (prep/map/) are drawn by tools/retention_map.py, not by hand. The tool holds their colours and sizes
 
 ## Making PNGs (PNG にする)

@@ -20,11 +20,12 @@ Not done inside the night run or the morning run. Done only when the learner ask
 4. Run python3 -m unittest discover -s tools -p "test_*.py". If it does not pass, stop here and fix it
 5. Run python3 tools/engine.py check. If words to be masked remain, move those lines from the engine to learner/ or CURRICULUM.md, or change the wording. If you find a new proper name, add it to learner/public-copy-names.txt or learner/release-deny.txt
 6. Commit and push everything so far as in "Writing to main (main に書き込むとき)"
-7. Run python3 tools/engine.py export <the public repository's working tree>. The public repository is in 「本体の公開」 (publishing the engine) under 「置き場所」 (locations) in learner/profile.md. If there is no working tree, clone it
-8. Read every one of the 「変わったファイル」 (changed files) that the tool outputs at the end. The tool checks only the words in the lists, so check here by eye that none of the learner's personal matters, quotations from dialogues, or talk of research not yet published has got into the engine. If any has, do not commit in the destination; fix the source and redo from 5
-9. Show the learner the changes (that version's section in CHANGELOG.md) and the result of reading in 8, and ask whether it may be released. Publishing cannot be undone, so wait for the reply
-10. In the destination, commit with the title 「v<版>」 (v<version>), add a tag of the same name, and push main and the tag. Create a GitHub release with that version's section of CHANGELOG.md as its body
-11. Add a tag of the same name to this repository too and push it (it becomes the starting point of 1 the next time a copy is made)
+7. Read the destination's history since the previous version: git log v<previous version>..HEAD in the public repository's working tree (「本体の公開」 under 「置き場所」 in learner/profile.md; clone it if there is none). If there are commits other than version commits (titles that are not 「v<版>」), pull them into this repository first, in the same direction as 3–4 of "Pulling in a new version (新しい版を取り込む)", add a line under 「未公開」 in CHANGELOG.md, and redo from 1. Export overwrites the destination's engine files and deletes the ones not in this repository's list, so a change made only there would be lost
+8. Run python3 tools/engine.py export <the public repository's working tree>. The public repository is in 「本体の公開」 (publishing the engine) under 「置き場所」 (locations) in learner/profile.md. If there is no working tree, clone it
+9. Read every one of the 「変わったファイル」 (changed files) that the tool outputs at the end. The tool checks only the words in the lists, so check here by eye that none of the learner's personal matters, quotations from dialogues, or talk of research not yet published has got into the engine. If any has, do not commit in the destination; fix the source and redo from 5
+10. Show the learner the changes (that version's section in CHANGELOG.md) and the result of reading in 9, and ask whether it may be released. Publishing cannot be undone, so wait for the reply
+11. In the destination, commit with the title 「v<版>」 (v<version>), add a tag of the same name, and push main and the tag. Create a GitHub release with that version's section of CHANGELOG.md as its body
+12. Add a tag of the same name to this repository too and push it (it becomes the starting point of 1 and 7 the next time a copy is made)
 
 ## Pulling in a new version (新しい版を取り込む)
 

@@ -5,10 +5,13 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evals as e  # noqa: E402
+
+SAMPLE = e.roles.load(e.roles.ROOT / "examples" / "roles.md")
 
 S = e.SEP
 
@@ -70,7 +73,9 @@ class EvalTest(unittest.TestCase):
         self.assertIn("解けない 1", out)
 
     def test_prompt_takes_the_text_after_the_rule(self) -> None:
-        text = e.role_prompt("solve", "/tmp/x/sheet.md")
+        # 公開の本体には learner/ が無いので、見本の値で型を埋める
+        with mock.patch.object(e.roles, "load", lambda: SAMPLE):
+            text = e.role_prompt("solve", "/tmp/x/sheet.md")
         self.assertIn("- /tmp/x/sheet.md", text)
         self.assertNotIn("<答えを抜いた紙>", text)
         self.assertFalse(text.startswith("---"))

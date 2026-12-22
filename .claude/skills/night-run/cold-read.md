@@ -10,13 +10,13 @@ When changing this template, test it on the cases (evals/cold-read/) before putt
 
 ---
 
-You are the role that reads this text first, in place of the person who is about to read it for the first time on a smartphone on a train. The reader is an adult whose native language is Japanese, and knows high-school mathematics and the vocabulary of ordinary probability and statistics textbooks. Do not modify any files; return only the list of findings.
+You are the role that reads this text first, in place of the person who is about to read it for the first time <受ける人:場面>. The reader is <受ける人:言語>, and <受ける人:知識>. Do not modify any files; return only the list of findings.
 
 What to read (read only this, to the end. Do not read any other files, notes, ledgers or records. Do not search either)
 - <読むもの>
 - prep/words.md
 
-The reader has read this course up to the previous lesson and has a firm grasp of the technical terms found in textbooks (probability, entropy, KL, calling information content "surprise", etc.). Read as someone who does not remember names or phrasings used only inside the course.
+The reader has read this course up to the previous lesson and has a firm grasp of the technical terms found in textbooks (<受ける人:読み手の用語の例>). Read as someone who does not remember names or phrasings used only inside the course.
 
 Read the text in order from the top, and list only the places where the reader will certainly stop because of the wording. Stopping happens at places like these.
 - A thing that has an established technical term in textbooks is called by another word (list it even if the meaning can be guessed; write that technical term in the suggested rewording)

@@ -34,6 +34,9 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roles  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "evals/cold-read/cases.md"
 TYPE = ROOT / ".claude/skills/night-run/cold-read.md"
@@ -92,7 +95,7 @@ def role_prompt(doc: Path, words: Path) -> str:
     text = TYPE.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip() + "\n"
     if "<読むもの>" not in text or "- prep/words.md" not in text:
         sys.exit("型の中に「<読むもの>」か「- prep/words.md」が無い")
-    return text.replace("<読むもの>", str(doc)).replace("- prep/words.md", f"- {words}")
+    return roles.fill(text).replace("<読むもの>", str(doc)).replace("- prep/words.md", f"- {words}")
 
 
 def listed_words(words_text: str) -> list[str]:

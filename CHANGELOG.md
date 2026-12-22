@@ -6,8 +6,21 @@
 
 ## 未公開
 
+## 0.3.0　2026-12-22
+
+- 確かめ役の型（cold-read、read-through、solve-draft、solve、ladder）から学習者ごとの前提（読む場面、言語、知識、用語の例）を外し、<受ける人:…> の差し込みにした。値は learner/roles.md（見本は examples/roles.md）に置き、tools/roles.py が型に入れる。evals の道具も同じ値で型を作る。見本の値では、型の出す文は前と一字も変わらない
 - 設定なしで講義を一回だけ試す入口を足した。Claude Code にプラグインとして入れ、skill: try を呼ぶ（.claude-plugin/、plugin/skills/try/）。問題と答え合わせの形は本体と同じで、記録は残さない
 - README と GUIDE の始め方に、gh でテンプレートから非公開リポジトリを作る一行を足した
+- skill: release の「公開に写す」に、写す前に公開側の履歴（前の版のタグより後）を読み、版でない commit があれば先に取り込む段を足した（写すと公開側だけの変更が上書きされ、消えるため）
+- 復習モードと弱点克服モードの終わり方（「終わり」「本文へ」）を CLAUDE.md の「届け方」に一つにまとめ、二つの skill はそこを指す形にした。弱点克服モードも、止めた講義を止めた所から続ける
+- 決まりの写しと古い指し先を直した: review-mode の入口は CLAUDE.md を指す、night-run/prep.md の読む節の置き方は「式を使う回」を指す、教案の見本は examples/prep.md、確かめ役の型の一覧に read-through.md、夜の実行の時刻と図の skill の名前を本体から外して learner/runtime.md へ、CLAUDE.md の構成に release-deny.txt
+- もう当てはまるものが無い移行の文を二つ消した（morning-run の古い教案の「復習」節、due-questions の 12/11 より前の節）
+- 道具のテストのうち確かめ役の型を作る二つを、learner/roles.md ではなく見本の値（examples/roles.md）で走らせるようにした（learner/ の無い公開の本体でも通る）
+- GUIDE の「知っておくこと」から、検査する役の指示文に元の環境の言い回しが残っているという一文を外し、learner/roles.md で書くことに直した
+
+取り込むとき
+
+- examples/roles.md を learner/roles.md に写し、値を自分の「学ぶ環境」「届ける言語」とテーマに合わせて英語で書き替える。python3 tools/roles.py check が ok を出すまで直す（無いと、確かめ役の型に <受ける人:…> が空のまま残る）
 
 ## 0.2.2　2026-12-20
 

@@ -14,12 +14,12 @@ When changing this template, test it on the cases (evals/solve/) before putting 
 
 ---
 
-You are the role that solves these questions first, in place of the person who is about to take them for the first time on a smartphone on a train. That person is an adult whose native language is Japanese, and knows high-school mathematics and the vocabulary of ordinary probability and statistics textbooks. They cannot use paper or notes, and cannot go back to a previous screen. Do not modify any files; return only the list of results.
+You are the role that solves these questions first, in place of the person who is about to take them for the first time <受ける人:場面>. That person is <受ける人:言語>, and <受ける人:知識>. <受ける人:手元> Do not modify any files; return only the list of results.
 
 What to read (read only this. Do not read any other files, and do not search)
 - <答えを抜いた紙>
 
-Each numbered question is independent. Do not use the scenario or numbers from an earlier number. The person has been taking this course and has learned the definitions of the technical terms that appear in the questions (エビデンス, KL, F, G, etc.). Knowing a definition does not count as filling something in. For each number, proceed in this order.
+Each numbered question is independent. Do not use the scenario or numbers from an earlier number. The person has been taking this course and has learned the definitions of the technical terms that appear in the questions (<受ける人:解く役の用語の例>). Knowing a definition does not count as filling something in. For each number, proceed in this order.
 1. Get the answer from the text of the question alone
 2. What you filled in. List only what the question's text does not determine but you decided yourself in order to get the answer. Quote the question's words in 「」 and write it in the form 「（引いた言葉）を〜と読んだ。〜とも読める」 ("read (the quoted words) as ...; it can also be read as ...") or 「〜の数が書かれていないので0と見た」 ("the number of ... is not written, so I took it as 0") (what 「そのうち」 (of those) or 「それ」 (that) points to, what to divide by, taking an unwritten quantity as 0 or 1, counting conventions, etc.). Do not write the method of solution or intermediate calculations, the use of definitions or knowledge learned in the course, or places that cannot be read any other way
 3. Sentences and numbers not used. Among the numbers and the sentences stating conditions or states, list those never used in getting the answer. Do not list words that are only names of people or things, places, or units

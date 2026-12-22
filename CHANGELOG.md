@@ -6,6 +6,10 @@
 
 ## 未公開
 
+## 0.3.1　2026-12-22
+
+- 実際の講義をブラウザで受けられるページを足した（demo/index.html、日本語と英語）。README の冒頭と「まず一回だけ試す」からつなぎ、「もっと知る」と examples/author/ は、フォルダではなく回の全文へ直接つなぐ形にした
+
 ## 0.3.0　2026-12-22
 
 - 確かめ役の型（cold-read、read-through、solve-draft、solve、ladder）から学習者ごとの前提（読む場面、言語、知識、用語の例）を外し、<受ける人:…> の差し込みにした。値は learner/roles.md（見本は examples/roles.md）に置き、tools/roles.py が型に入れる。evals の道具も同じ値で型を作る。見本の値では、型の出す文は前と一字も変わらない

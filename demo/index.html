@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try a lesson | unwritten-textbook</title>
+<meta name="description" content="Take a short version of a real lesson in your browser. Three questions, about five minutes, nothing to install. English and Japanese.">
+<!-- One lesson to try in the browser, in English and Japanese. One file, no build step, nothing loaded from elsewhere, nothing recorded.
+     The text is at the bottom, one block per language, and both blocks keep the same shape. #en or #ja opens a language. -->
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#f5f5f5,#1a1e1c);
+  --field:light-dark(#fbfbfb,#151917);
+  --line:light-dark(#cacecc,#333b37);
+  --line-strong:light-dark(#a1a9a5,#4b5650);
+  --edge:light-dark(#868e8a,#68706c);
+  --muted:light-dark(#4f5b55,#9aa39e);
+  --ink:light-dark(#222624,#e9eaea);
+  --moss:light-dark(#33523d,#a0b9a8);
+  --moss-line:light-dark(#7c9484,#4e6f58);
+  --moss-wash:light-dark(#e4e9e5,#1d2a21);
+  --pen:light-dark(#c23b22,#e58a72);
+  --go:light-dark(#33523d,#4a7357);
+  --on-go:light-dark(#f5f5f5,#f1f4f2);
+  --font-ui:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+  --font-text:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --leading:1.65;
+}
+:root:lang(ja){--font-text:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP","Noto Serif CJK JP",serif;--leading:1.9}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:clamp(1.125rem,1.076rem + .22vw,1.25rem)/var(--leading) var(--font-text);line-break:strict;overflow-wrap:break-word}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration-thickness:1px;text-decoration-color:var(--line-strong);text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:36em;margin-inline:auto;padding-inline:1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1em;padding-block:.5rem;font-family:var(--font-ui);font-size:.875rem}
+header a,header button{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--muted)}
+header button{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:.3em}
+main{padding-bottom:9rem}
+section{display:flex;flex-direction:column;gap:1.1em;padding-block:3em;scroll-margin-top:0}
+section:first-child{padding-top:1em}
+section + section{border-top:1px solid var(--line)}
+h1,h2{font-weight:400;line-height:1.35;text-wrap:balance}
+:lang(ja) :is(h1,h2){word-break:keep-all}
+h1{font-size:1.85em}
+h2{font-size:1.4em;color:var(--moss)}
+.tag{font:600 .8125rem/1.5 var(--font-ui);letter-spacing:.06em;color:var(--moss)}
+.rule{display:flex;align-items:center;gap:.75em;margin-top:.8em}
+.rule::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
+.note{font:400 .9375rem/1.7 var(--font-ui);color:var(--muted)}
+.core{border-top:1px solid var(--line-strong);padding-top:1em}
+.core p:last-child{font-size:1.2em;line-height:1.6;margin-top:.3em}
+ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.45em}
+li{position:relative;padding-left:1.3em}
+li::before{content:"";position:absolute;left:.1em;top:calc(var(--leading)*.5em);width:.6em;border-top:1px solid var(--line-strong)}
+.choices{display:grid;gap:.6em}
+.choice{display:grid;grid-template-columns:2em minmax(0,1fr);gap:.4em;align-items:center;min-height:3.25rem;padding:.6em 1em .6em .6em;border:1px solid var(--edge);border-radius:.25rem;background:var(--field);line-height:1.5}
+.choice .n{position:relative;font-size:1.25em;line-height:1;text-align:center;color:var(--moss)}
+.choice:hover:not(:disabled){background:var(--moss-wash)}
+.choice:disabled{cursor:default;background:transparent;border-color:var(--line);color:var(--muted)}
+.choice.right:disabled{color:var(--ink)}
+.choice.picked:disabled{color:var(--ink);background:var(--moss-wash);border-color:var(--moss-line);box-shadow:0 0 0 1px var(--moss-line)}
+svg{overflow:visible}
+svg path{fill:none;stroke:var(--pen);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ring{position:absolute;left:50%;top:50%;width:1.7em;height:1.7em;transform:translate(-50%,-52%)}
+.check{display:flex;flex-direction:column;gap:1.1em}
+.verdict{display:flex;align-items:center;gap:.5em;font-size:1.2em}
+.verdict svg{width:1.45em;height:1.45em;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.4em 1.5em;border:1px solid var(--go);border-radius:.25rem;background:var(--go);color:var(--on-go);font:600 1rem/1.4 var(--font-ui);text-align:center;text-decoration:none}
+.btn.sub{background:none;color:var(--ink);border-color:var(--edge);font-weight:400;font-size:.9375rem;min-height:2.75rem;padding-inline:1em}
+.btn:disabled{background:none;border-color:transparent;color:var(--muted);font-weight:400;cursor:default}
+pre{font:.875rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:.25rem;background:var(--field);padding:.8em 1em;overflow-x:auto}
+.path{display:flex;flex-direction:column;align-items:flex-start;gap:.8em}
+.path + .path{margin-top:1.2em}
+.path pre{width:100%}
+.path h3{font-size:1.1em;font-weight:600;line-height:1.5}
+#dock{position:fixed;inset:auto 0 0;background:var(--ground);border-top:1px solid var(--line);padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom))}
+#dock .btn{width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  .new{animation:in .5s cubic-bezier(.2,.6,.2,1) backwards}
+  .verdict path{stroke-dasharray:1;animation:pen .5s ease-out backwards}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}}
+  @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="https://github.com/shimo4228/unwritten-textbook">unwritten-textbook</a><button type="button" id="lang"></button></header>
+<main class="wrap" id="main"></main>
+<div id="dock"><div class="wrap"><button type="button" class="btn" id="next"></button></div></div>
+<noscript><p class="wrap">This page needs JavaScript. / このページは JavaScript で動きます。</p></noscript>
+
+<script>
+const REPO = 'https://github.com/shimo4228/unwritten-textbook';
+const NOTES = 'https://github.com/shimo4228/commute-learning-notes/blob/main/lessons/';
+
+// steps: html is the reading part, q the question (answer counts from 1), check the answer check.
+const TEXT = {
+en: {
+  title: 'Try a lesson | unwritten-textbook',
+  other: '日本語',
+  start: 'Start', next: 'Next', pick: 'Choose an answer',
+  right: 'Correct.', miss: 'Miss.', question: 'Question', check: 'Answer check', copy: 'Copy', copied: 'Copied',
+  steps: [
+    {html: `
+      <p class="tag">Conceptual engineering, lesson 10</p>
+      <h1>Are you arguing about the facts, or about a word?</h1>
+      <p class="note">This is a real lesson, one the author of this project took on a morning train. It has been translated and cut down to three questions. About five minutes. Nothing to install, nothing recorded.</p>
+      <p>Some arguments go round and round even though both sides know exactly the same things. David Chalmers wrote a paper in 2011 with a small procedure for them. You can use it tonight.</p>
+      <div class="core"><p class="tag">What you take away</p><p>When an argument will not end, ban its key word and say it again. If nothing is left to disagree on, you were arguing about the word.</p></div>`},
+    {html: `
+      <p class="tag">Section 1</p>
+      <h2>Arguing about facts, arguing about words</h2>
+      <p>Someone complains to their family, “I haven’t had any rest this summer.” The answer comes back: “You sit on the balcony reading every weekend.”</p>
+      <p>Both of them know about the weekends on the balcony. They differ only on whether to call that “rest”.</p>
+      <p>Chalmers calls this a <strong>verbal dispute</strong>. The two agree on the relevant facts, and the argument comes entirely from using a word differently. Settle the word, and the argument goes away.</p>
+      <p>The same sentence can go either way. Take “Is this song long?”</p>
+      <ul><li>Both know it runs seven minutes. The dispute is about the word “long”</li><li>One of them thinks it runs four minutes. The dispute is about a fact</li></ul>`,
+     q: `<p>Two people are arguing about a dog. One says, “She’s a grown dog now.” The other says, “She’s still a puppy.”</p>
+      <p>Both of them know all of this.</p>
+      <ul><li>She is ten months old</li><li>She will hardly grow any bigger</li><li>She still bounces around and plays</li></ul>
+      <p>What are they arguing about?</p>`,
+     choices: ['A fact', 'A word'], answer: 2,
+     check: `<p>This is a verbal dispute. They agree on her age, her size and how she plays. What splits them is where to start using the words “grown dog”.</p>`,
+     note: 'The lesson stops here until you say “next”. In a real lesson you can also write back at this point: ask why, or object to the question.'},
+    {html: `
+      <p class="tag">Section 2</p>
+      <h2>Ban the word</h2>
+      <p>There is a party game where you describe a thing without saying its name. Describe curry without “curry” and out come spices, rice, a thick sauce. Take the word away and what was inside it shows.</p>
+      <p>Chalmers turns this into a test, the <strong>method of elimination</strong>.</p>
+      <ul><li>Ban the key word, and words close to it</li><li>Have both sides say their view again</li><li>Look for a sentence they still disagree on</li></ul>
+      <p>If there is one, the argument was about more than a word. If there is none, it was a verbal dispute, apart from a few hard cases such as “ought” and “consciousness”.</p>
+      <p>Try it on the summer. Without “rest”, we get “spends weekends reading on the balcony” and “took no trips this summer”. Both people nod at both sentences. Nothing is left.</p>`,
+     q: `<p>Two people are arguing over a loaf from the bakery. “Is this bread freshly baked?”</p>
+      <p>Both have felt that it is still warm and soft.</p>
+      <ul><li>One thinks the baker made it this morning</li><li>The other heard from the baker that it is yesterday’s bread, warmed up</li></ul>
+      <p>They say it again without “freshly baked” or “just made”. Is there still a sentence they disagree on?</p>`,
+     choices: ['There is', 'There is not'], answer: 1,
+     check: `<p>The method of elimination leaves a sentence standing here: “This loaf was made this morning.” One nods, the other shakes their head. They agree on warm and soft, but they differ on when it was made, and that is a fact they can go and check.</p>`},
+    {html: `
+      <p class="tag">One week later</p>
+      <h2>The concept comes back</h2>
+      <p>In the real course the lesson ended for the day. The concept came back in lessons 11 and 12, each time in a different scene. A week later, in lesson 15, it came back as this question, without naming the method.</p>`,
+     q: `<p>Two people are arguing over “Is this bag heavy?” Both know what is in it, and both know it weighs 3 kg.</p>
+      <p>They say it again without “heavy”, “weighty” or “hefty”.</p>
+      <p>Is there still a sentence they disagree on?</p>`,
+     choices: ['There is', 'There is not'], answer: 2,
+     check: `<p>Without “heavy” and the words close to it, the claim becomes “this bag weighs 3 kg”, and both agree. The method of elimination shows a verbal dispute: all they were split on was where to start using “heavy”.</p>`,
+     note: 'If you missed this one, the real course would work out which step stopped you and bring it back in a new scene.'},
+    {html: `
+      <p class="tag">Something to take with you</p>
+      <h2>“This model can reason.” “No, it can’t.”</h2>
+      <p>Ban “reason”, “reasoning” and “think”, and have both sides say it again. What sentence, if any, would they still disagree on?</p>
+      <p>Lessons end with a question like this, left open and picked from what the learner cares about.</p>
+      <p class="tag rule">Sources for this lesson</p>
+      <p class="note">David J. Chalmers, <a href="https://consc.net/papers/verbal.pdf">“Verbal Disputes”</a>, Philosophical Review 120(4), 515–566, 2011</p>
+      <p class="tag rule">Now with your own theme</p>
+      <div class="path"><h3>Get one lesson on what you want to learn</h3>
+        <p>In Claude Code, run these two lines. It asks what you want to learn, reads sources and teaches you one short lesson.</p>
+        <pre>/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
+/unwritten-textbook:try</pre>
+        <button type="button" class="btn sub" data-copy></button></div>
+      <div class="path"><h3>Have one arrive every morning</h3>
+        <p>Set up your own course in a private repository. Concepts come back until they stick.</p>
+        <a class="btn" href="${REPO}#getting-started">Getting started</a></div>
+      <div class="path"><h3>Read more real lessons</h3>
+        <p>The lesson you just tried, in full, and two more the author took (in Japanese).</p>
+        <ul>
+          <li><a href="${NOTES}C-10.md">Verbal disputes</a>: the full text of this lesson</li>
+          <li><a href="${NOTES}F-06.md">The first sentence decides what a paragraph is about</a>: a recent lesson, in the current format</li>
+          <li><a href="${NOTES}E-08.md">Learning recounts the likelihood table</a>: working through the equations behind a paper</li>
+        </ul></div>`}
+  ]
+},
+ja: {
+  title: '講義を一つ受けてみる | unwritten-textbook',
+  other: 'English',
+  start: '始める', next: '次へ', pick: '番号を選んでください',
+  right: '正解です', miss: '外れです', question: '小問', check: '答え合わせ', copy: 'コピー', copied: 'コピーしました',
+  steps: [
+    {html: `
+      <p class="tag">概念工学　第10回</p>
+      <h1>その言い合いは、<wbr>事実の争いか、<wbr>言葉の争いか</h1>
+      <p class="note">作者が通勤電車で実際に受けた回を、三問に縮めたものです。5分ほどで終わります。インストールは要りません。答えは記録しません。</p>
+      <p>二人とも同じことを知っているのに、終わらない言い合いがあります。哲学者のチャーマーズは、2011年の論文「言葉の争い」で、そういうときに使える小さな手順を書きました。今夜から使えます。</p>
+      <div class="core"><p class="tag">今日の芯</p><p>言い合いが続いたら、鍵の言葉を禁じて言い直します。割れている文が残らなければ、争っていたのは言葉です。</p></div>`},
+    {html: `
+      <p class="tag">節1</p>
+      <h2>事実の争いと、<wbr>言葉の争い</h2>
+      <p>ある人が家族に「この夏は全然休んでいない」とこぼしたら、「毎週末、ベランダで本を読んでのんびりしているじゃない」と返されました。</p>
+      <p>週末にのんびり本を読んでいることは、二人とも知っています。食い違っているのは、それを「休む」と呼ぶかどうかです。</p>
+      <p>チャーマーズは、これを<strong>言葉の争い</strong>（verbal dispute）と呼びます。関わる事実では一致していて、ある語の使い方の違いだけから起きている争いです。語の違いが片づくと、争いも消えます。</p>
+      <p>同じ文でも、どちらの争いにもなります。「この曲は長いか」で考えます。</p>
+      <ul><li>二人とも七分だと知っている。割れているのは「長い」という言葉</li><li>一人が四分だと思い込んでいる。割れているのは事実</li></ul>`,
+     q: `<p>飼っている犬について、二人が言い合っています。一人は「もう大人の犬だ」、もう一人は「まだ子犬だ」と言います。</p>
+      <p>次のことは、二人とも知っています。</p>
+      <ul><li>生まれて十か月</li><li>体はもうほとんど大きくならない</li><li>まだよく跳ね回って遊ぶ</li></ul>
+      <p>この言い合いは、どちらでしょうか。</p>`,
+     choices: ['事実の争い', '言葉の争い'], answer: 2,
+     check: `<p>言葉の争いです。月齢も、体の大きさも、よく遊ぶことも、二人とも知っています。割れているのは、「大人の犬」という言葉をどこから使うかだけです。</p>`,
+     note: '講義はここで止まり、「次へ」と言うまで進みません。本物の講義では、ここで疑問や、問題への異議を書いて返せます。'},
+    {html: `
+      <p class="tag">節2</p>
+      <h2>その言葉を<wbr>禁じてみる</h2>
+      <p>言ってはいけない言葉を決めて、物を説明する遊びがあります。「カレー」と言わずにカレーを説明すると、スパイス、ご飯、とろみ、といった言葉が出てきます。言葉を一つ取り上げると、中身が表に出てきます。</p>
+      <p>チャーマーズは、これに近い手順で言葉の争いを見分けます。<strong>消去法</strong>（method of elimination）と呼ばれます。</p>
+      <ul><li>鍵の言葉と、それに近い言葉を禁じる</li><li>残った言葉で、二人が言い直す</li><li>まだ割れている文を探す</li></ul>
+      <p>割れている文が見つかれば、言葉だけの争いではありません。見つからなければ、言葉の争いです（「べき」や「意識」のような、少しの難しい例外を除きます）。</p>
+      <p>さっきの夏に当てます。「休む」を使わずに言うと、「週末はベランダで本を読んでいる」「この夏は旅行をしていない」になります。二人は、どちらの文にもうなずきます。割れている文は残りません。</p>`,
+     q: `<p>パン屋で買ったパンについて、二人が「このパンは焼きたてか」と言い合っています。</p>
+      <p>まだ温かくてふわふわなことは、二人とも確かめました。</p>
+      <ul><li>一人は、今朝作ったパンだと思っている</li><li>もう一人は、前の日のパンを温め直したものだと、店の人から聞いた</li></ul>
+      <p>「焼きたて」と「できたて」を使わずに言い直したとき、二人が割れている文は残るでしょうか。</p>`,
+     choices: ['残る', '残らない'], answer: 1,
+     check: `<p>消去法で言い直すと、「このパンは今朝作られた」という文が残ります。一人はうなずき、もう一人は首を振ります。温かさでは一致していても、いつ作られたかで割れています。これは、確かめに行ける事実です。</p>`},
+    {html: `
+      <p class="tag">一週間後</p>
+      <h2>同じ概念が、<wbr>戻ってくる</h2>
+      <p>実際の講座では、その日の講義はここで終わりました。この概念は、第11回と第12回に、場面を変えて戻ってきました。一週間後の第15回には、この問題で戻ってきました。手順の名前は、もう書いてありません。</p>`,
+     q: `<p>二人が「このかばんは重いか」と言い合っています。中身も、重さが3キロであることも、二人とも知っています。</p>
+      <p>「重い」と、それに近い「重たい」「ずっしり」を使わずに、二人が言い直します。</p>
+      <p>言い直したあとも、二人の意見が分かれる文は残るでしょうか。</p>`,
+     choices: ['残る', '残らない'], answer: 2,
+     check: `<p>「重い」とそれに近い語を使わずに言うと、「このかばんは3キロある」になり、二人とも同意します。消去法で、言葉の争いと分かる形です。割れていたのは、「重い」という語をどこから使うかだけでした。</p>`,
+     note: 'ここで外れたら、実際の講座では、どの一手で止まったかを見立てて、場面を変えてまた出します。'},
+    {html: `
+      <p class="tag">今日の引っかかり</p>
+      <h2>「このモデルには<wbr>推論力がある」<wbr>「いや、ない」</h2>
+      <p>「推論力」「推論」「考える力」を禁じて、二人に言い直してもらいます。まだ割れている文が残るとしたら、それはどんな文でしょうか。</p>
+      <p>講義の終わりには、学ぶ人の関心から選んだ問題を、答えを書かずに一つ置きます。</p>
+      <p class="tag rule">この回の参考文献</p>
+      <p class="note">David J. Chalmers <a href="https://consc.net/papers/verbal.pdf">「Verbal Disputes」</a>Philosophical Review 120巻4号、515〜566頁、2011年</p>
+      <p class="tag rule">次は、あなたのテーマで</p>
+      <div class="path"><h3>学びたいことで、一回だけ受ける</h3>
+        <p>Claude Code で、この二行を実行します。学びたいことを聞き、資料を読んで、短い講義を一つします。</p>
+        <pre>/plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
+/unwritten-textbook:try</pre>
+        <button type="button" class="btn sub" data-copy></button></div>
+      <div class="path"><h3>毎朝届くようにする</h3>
+        <p>自分の非公開リポジトリに、自分の講座を作ります。概念は、身につくまで戻ってきます。</p>
+        <a class="btn" href="${REPO}/blob/main/README.ja.md#始め方">始め方を見る</a></div>
+      <div class="path"><h3>実際の講義をもっと読む</h3>
+        <p>いま受けた回の全文と、作者が受けたほかの二回です。</p>
+        <ul>
+          <li><a href="${NOTES}C-10.md">言葉の争い</a>　この回の全文</li>
+          <li><a href="${NOTES}F-06.md">段落の最初の文で、何の話かを決める</a>　いまの書式の、新しい回</li>
+          <li><a href="${NOTES}E-08.md">学習は、尤度の表を数え直す</a>　論文を支える式を、小さな数で追う回</li>
+        </ul></div>`}
+  ]
+}};
+
+const PEN = {
+  ok: 'M17.6 4.3C9.4 3.1 3.5 9.2 3.8 16.5c.3 7.3 5.9 12 12.9 11.7 7-.3 11.9-5.8 11.5-12.6C27.8 8.6 22 3.5 13.9 5.2',
+  ng: 'M25.4 5.6C19.8 12.4 13.6 20 7.2 26.8'
+};
+const pen = (kind, cls = '') => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="${PEN[kind]}"/></svg>`;
+const main = document.getElementById('main'), next = document.getElementById('next'), langBtn = document.getElementById('lang');
+const dock = document.getElementById('dock');
+const picks = {};          // step number -> chosen answer, kept when the language changes
+let lang, at = 0;
+
+const checkHtml = (s, i, t) => {
+  const ok = picks[i] === s.answer;
+  return `<div class="check" tabindex="-1"><p class="tag rule">${t.check}</p><p class="verdict">${pen(ok ? 'ok' : 'ng')}${ok ? t.right : t.miss}</p>${s.check}${s.note ? `<p class="note">${s.note}</p>` : ''}</div>`;
+};
+function build(i) {
+  const t = TEXT[lang], s = t.steps[i], el = document.createElement('section');
+  el.tabIndex = -1;
+  el.innerHTML = s.html;
+  if (s.q) {
+    const no = t.steps.slice(0, i + 1).filter(x => x.q).length, done = i in picks;
+    el.insertAdjacentHTML('beforeend', `<p class="tag rule">${t.question} ${no}</p>${s.q}<div class="choices">` + s.choices.map((c, k) => {
+      const n = k + 1, right = done && n === s.answer;
+      return `<button type="button" class="choice${right ? ' right' : ''}${done && n === picks[i] ? ' picked' : ''}" data-n="${n}"${done ? ' disabled' : ''}><span class="n">${n}${right ? pen('ok', 'ring') : ''}</span><span>${c}</span></button>`;
+    }).join('') + `</div>${done ? checkHtml(s, i, t) : ''}`);
+    el.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      picks[i] = +b.dataset.n;
+      const fresh = build(i);
+      el.replaceWith(fresh);
+      bar();
+      show(fresh.querySelector('.check'));
+    }));
+  }
+  const copy = el.querySelector('[data-copy]');
+  if (copy) {
+    copy.textContent = t.copy;
+    copy.addEventListener('click', async () => {
+      const pre = copy.previousElementSibling;
+      try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = t.copied; }
+      catch { getSelection().selectAllChildren(pre); }
+    });
+  }
+  return el;
+}
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function show(el) {
+  el.classList.add('new');
+  el.focus({preventScroll: true});
+  el.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'start'});
+}
+function bar() {
+  const t = TEXT[lang], waiting = t.steps[at].q && !(at in picks), last = at === t.steps.length - 1;
+  next.disabled = waiting;
+  next.textContent = waiting ? t.pick : at === 0 ? t.start : t.next;
+  dock.hidden = last;
+}
+function draw() {
+  const t = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  langBtn.textContent = t.other;
+  langBtn.lang = lang === 'en' ? 'ja' : 'en';
+  main.replaceChildren(...t.steps.slice(0, at + 1).map((_, i) => build(i)));
+  bar();
+}
+next.addEventListener('click', () => { at++; const el = build(at); main.append(el); bar(); show(el); });
+langBtn.addEventListener('click', () => { location.hash = lang === 'en' ? 'ja' : 'en'; });
+const fromHash = () => ({'#en': 'en', '#ja': 'ja'})[location.hash];
+addEventListener('hashchange', () => { const l = fromHash(); if (l && l !== lang) { lang = l; draw(); } });
+lang = fromHash() || (/^ja/.test(navigator.language) ? 'ja' : 'en');
+draw();
+</script>
+</body>
+</html>

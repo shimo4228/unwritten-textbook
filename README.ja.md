@@ -9,6 +9,8 @@
 教科書の無い分野に、自分ひとりのための講座が毎朝届きます。
 読んで終わりにしません。学んだ概念は、身につくまで問題になって戻ってきます。
 
+**[実際の講義を、ブラウザで受けてみる](https://shimo4228.github.io/unwritten-textbook/demo/#ja)**（三問、5分ほど。インストールは要りません）
+
 ## なぜ作ったか
 
 LLM と話せば、どんな分野もその場で分かります。論文を渡して壁打ちし、議論して、納得して終わる。そのときは、勉強した気になっています。
@@ -66,7 +68,9 @@ unwritten-textbook は、その続きを引き受けます。AI エージェン�
 
 ## まず一回だけ試す
 
-Claude Code なら、何も設定せずに一回だけ講義を受けられます。どのセッションからでも、プラグインを入れて skill を呼びます。
+**ブラウザで**　[その言い合いは、事実の争いか、言葉の争いか](https://shimo4228.github.io/unwritten-textbook/demo/#ja)。作者が受けた回を、三問に縮めたものです。一節読んで答え、答え合わせで止まり、一週間後に戻ってきた問題まで受けられます。
+
+**自分のテーマで**　Claude Code なら、何も設定せずに一回だけ講義を受けられます。どのセッションからでも、プラグインを入れて skill を呼びます。
 
 ```
 /plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
@@ -87,7 +91,7 @@ Claude Code なら、何も設定せずに一回だけ講義を受けられま�
 
 ## もっと知る
 
-- [examples/author/](examples/author/)　作者が実際に受けた回の全文と、作者のカリキュラム。何が届くかは、ここを読むのがいちばん早いです
+- 作者が実際に受けた回の全文　[言葉の争い](examples/author/lessons/C-10.md)、[KL ダイバージェンス](examples/author/lessons/B-12.md)、論文を読む回の[観測の驚き](examples/author/lessons/E-03.md)。ノートと作者のカリキュラムは [examples/author/](examples/author/) にあります
 - [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes)　作者が 2026 年 10 月から毎朝受けてきた 80 回あまりの、本文とノート
 - [GUIDE.ja.md](GUIDE.ja.md)　一日の流れと使う言葉、ほかの道具と違う所、根拠とまだ言えないこと、知っておくこと、新しい版の取り込み方
 - [APPROACH.md](APPROACH.md)　この仕組みの学習観
@@ -110,6 +114,7 @@ unwritten-textbook は、自分でテーマと課題を持ち込める独学者�
 - 構成　CLAUDE.md（AGENTS.md は同じ文書への symlink）が前提、三つの原則、書式を持ち、場面ごとの段取りは .claude/skills/（.agents/skills/ は symlink）の SKILL.md にあります。skill は setup、theme-dig、morning-run、review-mode、weakness-mode、weakness-analysis、question-bundles、night-run、release
 - 言語　決まりは英語、講義とノートは設定した言語（確かめられているのは日本語）。道具は Python 3.11 以上で、依存は fsrs、pillow、matplotlib
 - 復習の期日　概念ごとの出来事の記録（prep/recall.jsonl）から、FSRS（[py-fsrs](https://github.com/open-spaced-repetition/py-fsrs)）で毎回計算し直します
+- ブラウザで受ける見本　[demo/index.html](demo/index.html)（https://shimo4228.github.io/unwritten-textbook/demo/）。実際の回を三問に縮めた、日本語と英語の一枚のページ。記録は残しません
 - 試す入口　プラグインの定義（.claude-plugin/）が skill を一つ出します。try（plugin/skills/try/）は、設定なしで講義を一回届け、記録を残しません
 - 三つの層　本体（tools/engine_files.txt の一覧）、学習者の設定（learner/profile.md、learner/runtime.md、CURRICULUM.md）、記録（notes/、lessons/、prep/、logs/、docs/）。本体だけが公開され、版ごとに更新されます
 - 三つの原則　届ける単位は一往復（一つ出し、一つ返す）。一回に芯は一つ。外れたら、まず問題の形と環境に原因を探す

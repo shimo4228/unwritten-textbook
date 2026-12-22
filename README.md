@@ -9,6 +9,8 @@
 A course written for you alone arrives every morning, in a field that has no textbook.
 It does not end when you finish reading. Each concept comes back as a question until it sticks.
 
+**[Try a real lesson in your browser](https://shimo4228.github.io/unwritten-textbook/demo/#en)** (three questions, about five minutes, nothing to install)
+
 ## Why it exists
 
 Talk to an LLM and any field makes sense on the spot. You hand it a paper, push back, argue, and end satisfied. At that moment you feel you have studied.
@@ -66,7 +68,9 @@ You bring what to learn and where you are stuck. When a question is unclear, you
 
 ## Try one lesson first
 
-With Claude Code you can take a single lesson before setting anything up. In any session, install the plugin and call its skill:
+**In your browser.** [Are you arguing about the facts, or about a word?](https://shimo4228.github.io/unwritten-textbook/demo/#en) is a lesson the author took, translated and cut down to three questions. You read a section, answer, get the answer check, and see the concept come back in the question it returned as a week later.
+
+**On your own theme.** With Claude Code you can take a single lesson before setting anything up. In any session, install the plugin and call its skill:
 
 ```
 /plugin install unwritten-textbook --marketplace shimo4228/unwritten-textbook
@@ -89,7 +93,7 @@ The full steps are in [GUIDE.md](GUIDE.md).
 
 ## Read more
 
-- [examples/author/](examples/author/): full text of lessons the author actually took, and the author's curriculum (in Japanese). The fastest way to see what arrives
+- Lessons the author actually took, in full (in Japanese): [verbal disputes](examples/author/lessons/C-10.md), [KL divergence](examples/author/lessons/B-12.md), [the surprise of an observation](examples/author/lessons/E-03.md) from the paper-reading theme. Their notes and the author's curriculum are in [examples/author/](examples/author/)
 - [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes): the lessons and notes of the 80-plus mornings the author has taken since October 2026 (in Japanese)
 - [GUIDE.md](GUIDE.md): a day and the phrases you use, how it differs from other tools, the evidence and what cannot be claimed yet, things to know, updating
 - [APPROACH.md](APPROACH.md): the view of learning behind it
@@ -112,6 +116,7 @@ Facts
 - Layout: CLAUDE.md (AGENTS.md is a symlink to it) holds the premise, three principles and formats. Procedures per situation are SKILL.md files under .claude/skills/ (.agents/skills/ is a symlink). The skills are setup, morning-run, review-mode, weakness-mode, weakness-analysis, question-bundles, night-run and release
 - Language: the rules are in English; lessons and notes are in the language you set (only Japanese has been tested). Tools need Python 3.11 or later and depend on fsrs, pillow and matplotlib
 - Due dates: recomputed each time from a per-concept event log (prep/recall.jsonl) with FSRS ([py-fsrs](https://github.com/open-spaced-repetition/py-fsrs))
+- Demo: [demo/index.html](demo/index.html), served at https://shimo4228.github.io/unwritten-textbook/demo/, is one real lesson cut down to three questions, in English and Japanese. A single static page that records nothing
 - Trial: a plugin manifest (.claude-plugin/) exposes one skill, try (plugin/skills/try/), which delivers a single lesson with no setup and keeps no record
 - Three layers: the engine (listed in tools/engine_files.txt), learner settings (learner/profile.md, learner/runtime.md, CURRICULUM.md), and records (notes/, lessons/, prep/, logs/, docs/). Only the engine is published and versioned
 - Three principles: the unit of delivery is one exchange (one item out, one answer back); one lesson has one core; after a miss, look for the cause in the form of the question and the setting first

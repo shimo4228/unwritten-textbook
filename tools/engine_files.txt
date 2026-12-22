@@ -19,6 +19,8 @@ LICENSE
 .agents/skills
 .claude-plugin/*.json
 plugin/**
+demo/**
+.nojekyll
 examples/**
 tools/*.py
 tools/labels.json

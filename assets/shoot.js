@@ -32,7 +32,7 @@ const W = 390, H = 880;
     for (const [name, z, w, h] of [['cover', '', 1600, 800], ['social-preview', '&z=1', 1280, 640]]) {
       const c = await b.newPage({viewport: {width: w, height: h}});
       await c.goto('file://' + path.join(__dirname, 'cover.html') + '?l=' + lang + z);
-      if (face) await c.addStyleTag({content: face + '.en,.en *,.name{--latin:Shot}'});
+      if (face) await c.addStyleTag({content: face + ':root{--latin:Shot}'});
       await c.evaluate(() => document.fonts.ready);
       await c.waitForTimeout(200);
       await c.screenshot({path: path.join(out, name + tail)});

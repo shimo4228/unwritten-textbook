@@ -3,7 +3,7 @@
 # Unwritten Textbook
 
 <p align="center">
-  <img src="assets/cover.png" width="760" alt="For curiosity that crosses fields, a course written for you alone arrives every morning. One question is asked, the lesson stops at the answer check, and the concept comes back days later in a different scene. The question shown: someone can pick the good wild mushrooms but knows hardly any names. Two people who both know this argue over calling them a mushroom expert. Is it about a fact or a word?">
+  <img src="assets/cover.png" width="760" alt="Unwritten Textbook. For curiosity that crosses fields, a course written for you alone arrives every morning. An open book: the left page is written, the right page is still blank, and the page between them is turning. In the title, Unwritten is inked only part of the way.">
 </p>
 
 For curiosity that crosses fields, a course written for you alone arrives every morning.

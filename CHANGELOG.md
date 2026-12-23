@@ -8,6 +8,14 @@ Each version has a short English summary under "In English". Steps you must take
 
 ## 未公開
 
+## 0.3.4　2026-12-23
+
+- README のカバーと共有用の画像を、講義の画面の表紙と同じ、開いた教科書の絵に替えた（もとは assets/cover.html）
+
+In English
+
+- The README cover and the sharing image now show an open textbook, half written and half blank, the same picture as the cover of the author's lesson screen. Nothing else changes
+
 ## 0.3.3　2026-12-23
 
 - 核の一文を「関心が分野をまたぐ人に、自分ひとりのための講座が毎朝届く」に替え、README の「なぜ作ったか」をこの考えから書き直した。GUIDE、体験ページ、カバーと共有用の画像、プラグインの説明、テーマを掘る手順の前置きもそろえ、文中の名前を Unwritten Textbook にした（リポジトリの名前とコマンドはそのまま）

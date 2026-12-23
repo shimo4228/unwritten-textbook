@@ -8,7 +8,7 @@ origin: shimo4228
 
 "One exchange (一往復)" refers to the section of that name in CLAUDE.md. "What to ask (聞くこと)" and "What to write (書くもの)" refer to the sections of those names in skill: setup.
 
-In a field that has no textbook, the person studying also finds it hard to say in a word what they want to learn. The clues are in what they have already written, asked and started reading. This procedure reads the allowed places and lays out candidate themes with their grounds. Our part is the work of searching; the learner chooses.
+An interest that crosses fields has no single name, so the person studying finds it hard to say in a word what they want to learn. The clues are in what they have already written, asked and started reading. This procedure reads the allowed places and lays out candidate themes with their grounds. Our part is the work of searching; the learner chooses.
 
 There are three ways in.
 

@@ -1,27 +1,29 @@
 [English](README.md) | [日本語](README.ja.md)
 
-# unwritten-textbook
+# Unwritten Textbook
 
 <p align="center">
-  <img src="assets/cover.png" width="760" alt="A course written for you alone arrives every morning, in a field that has no textbook. One question is asked, the lesson stops at the answer check, and the concept comes back days later in a different scene. The question shown: someone can pick the good wild mushrooms but knows hardly any names. Two people who both know this argue over calling them a mushroom expert. Is it about a fact or a word?">
+  <img src="assets/cover.png" width="760" alt="For curiosity that crosses fields, a course written for you alone arrives every morning. One question is asked, the lesson stops at the answer check, and the concept comes back days later in a different scene. The question shown: someone can pick the good wild mushrooms but knows hardly any names. Two people who both know this argue over calling them a mushroom expert. Is it about a fact or a word?">
 </p>
 
-A course written for you alone arrives every morning, in a field that has no textbook.
+For curiosity that crosses fields, a course written for you alone arrives every morning.
 It does not end when you finish reading. Each concept comes back as a question until it sticks.
 
 **[Try a real lesson in your browser](https://shimo4228.github.io/unwritten-textbook/demo/#en)** (three questions, about five minutes, nothing to install)
 
 ## Why it exists
 
-Talk to an LLM and any field makes sense on the spot. You hand it a paper, push back, argue, and end satisfied. At that moment you feel you have studied.
+Textbooks are written one field at a time. What you really want to know does not fit inside one.
 
-A week later, asked to use that concept yourself, you cannot. Understanding something and having it are different. To build on what you learn, you have to recall it, use it again after a gap, and rebuild the places where you missed. A conversation does not see to any of that.
+For the author it was "Reading Laukkonen": three papers on consciousness and active inference, read by separating what the equations support from what is analogy. That interest runs through probability, reading formulas and conceptual engineering. No textbook lays those out in order.
 
-unwritten-textbook takes over from there. The AI agent writes the lesson, asks one question per section, and stops after the answer check. Each concept you answer gets a due date and comes back in a different scene. A concept you keep missing is broken down to the single step where you stop, and rebuilt from it.
+Talk to an AI and you are at the door of any field. A specialist digs deep into one field. You can now dig just as deep into one interest, across fields. What that asks of you is to decide what you want to know, to connect distant fields through your own interest, and to have enough ground under you to check what the AI says.
 
-It fits into spare minutes, on a phone or a computer, with no notebook. One question at a time, answered in a word.
+Conversation alone does not leave you that ground. You hand over a paper, argue, and end satisfied. A week later, asked to use the concept yourself, you cannot.
 
-For years the author studied with self-made Anki cards. What the author wants to learn now sits between a handful of papers and the author's own questions. "Reading Laukkonen", for example: three papers on consciousness and active inference, read by separating what the equations support from what is analogy. No textbook covers that, so even the material to make cards from would have to be built by hand. This system hands that whole job to the LLM, and opens up what learning looks like in the age of LLMs.
+Unwritten Textbook starts from your interest, gathers what it needs from each field, puts it in order, and stays with you until it sticks. It asks one question per section and stops after the answer check. Each concept comes back days later in a different scene. One you keep missing is broken down to the step where you stop, and rebuilt from there.
+
+It fits into spare minutes, on a phone or a computer, with no notebook. It is learning built for the kind of mind the age of AI calls for.
 
 ## Rebuilt around you every night
 
@@ -111,9 +113,9 @@ Stuck anywhere in this? [Open an issue](https://github.com/shimo4228/unwritten-t
 <details>
 <summary>For tools and AI assistants</summary>
 
-unwritten-textbook is a study system, made of Markdown conventions and Python tools, in which an AI agent runs daily lessons, question writing, spaced review and weak-spot repair for self-directed learners who bring their own themes and problems. It is not an app or a server. It lives in the user's private git repository and is run by a coding agent that supports scheduled runs.
+Unwritten Textbook is a study system, made of Markdown conventions and Python tools, in which an AI agent runs daily lessons, question writing, spaced review and weak-spot repair for self-directed learners whose interests cross fields and who bring their own themes and problems. It is not an app or a server. It lives in the user's private git repository and is run by a coding agent that supports scheduled runs.
 
-Why it exists. Studying by talking with an LLM ends where the discussion ends: the learner feels they have studied, but with no retrieval practice and no spaced review, nothing accumulates. Flashcard apps do run the review, but they ask the learner to write the cards, and in fields with no textbook there is no source material for cards either. This system hands lessons, questions, answer checks, review with due dates and weak-spot repair to an agent, and leaves the learner two things: deciding what to learn and where they are stuck, and answering. It is built to fit into spare minutes, on a phone or a computer, with no notebook (one question at a time, answerable in a word).
+Why it exists. Textbooks are written one field at a time, and an interest that crosses fields has none. This system starts from one interest, gathers what it needs from each field and puts it in order. Studying by talking with an LLM ends where the discussion ends: the learner feels they have studied, but with no retrieval practice and no spaced review, nothing accumulates. Flashcard apps do run the review, but they ask the learner to write the cards, and for an interest that crosses fields the source material for the cards has to be gathered first. This system hands lessons, questions, answer checks, review with due dates and weak-spot repair to an agent, and leaves the learner two things: deciding what to learn and where they are stuck, and answering. It is built to fit into spare minutes, on a phone or a computer, with no notebook (one question at a time, answerable in a word).
 
 Facts
 

@@ -8,6 +8,16 @@ Each version has a short English summary under "In English". Steps you must take
 
 ## 未公開
 
+## 0.3.3　2026-12-23
+
+- 核の一文を「関心が分野をまたぐ人に、自分ひとりのための講座が毎朝届く」に替え、README の「なぜ作ったか」をこの考えから書き直した。GUIDE、体験ページ、カバーと共有用の画像、プラグインの説明、テーマを掘る手順の前置きもそろえ、文中の名前を Unwritten Textbook にした（リポジトリの名前とコマンドはそのまま）
+
+In English
+
+- The project now says who it is for in one line: "For curiosity that crosses fields, a course written for you alone arrives every morning." "Why it exists" in the README is rewritten from that idea, and the guide, the demo page, the covers and the plugin description follow it
+- In running text the name is now Unwritten Textbook. The repository name and the commands are unchanged
+- The rules and procedures work as before
+
 ## 0.3.2　2026-12-22
 
 - 始め方を二段に分けた（skill: setup）。三つだけ聞いて、残りは既定の値で書き、すぐ最初の講義を届ける。ほかの質問と定期実行は講義のあとに回し、途中で終えても、もう一度「はじめる」と言えば続きから始まる。学ぶ環境に合わせて緩める決まりは、本体を直さずに learner/profile.md に書く

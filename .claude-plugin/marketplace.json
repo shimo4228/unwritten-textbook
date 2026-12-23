@@ -1,6 +1,6 @@
 {
   "name": "unwritten-textbook",
-  "description": "unwritten-textbook: a course written for you alone, every morning, in a field with no textbook. This marketplace holds the plugin for trying one lesson with no setup.",
+  "description": "Unwritten Textbook: for curiosity that crosses fields, a course written for you alone arrives every morning. This marketplace holds the plugin for trying one lesson with no setup.",
   "owner": {
     "name": "shimo4228"
   },
@@ -8,7 +8,7 @@
     {
       "name": "unwritten-textbook",
       "source": "./",
-      "description": "Try one lesson of unwritten-textbook with no setup."
+      "description": "Try one lesson of Unwritten Textbook with no setup."
     }
   ]
 }

@@ -6,7 +6,7 @@ body{width:1600px;height:800px;background:var(--paper);color:var(--ink);font-fam
 .l{width:800px;padding:84px 0 76px 96px;display:flex;flex-direction:column}
 .name{font-family:var(--latin,"Liberation Serif"),serif;font-size:34px;color:var(--moss);letter-spacing:.02em;border-bottom:1.5px solid var(--line);padding-bottom:18px;width:600px}
 h1{font-weight:600;font-size:58px;line-height:1.5;margin-top:64px;letter-spacing:.01em}
-.en h1{font-family:var(--latin,"Liberation Serif"),serif;font-weight:400;font-size:60px;line-height:1.28;margin-top:60px}
+.en h1{font-family:var(--latin,"Liberation Serif"),serif;font-weight:400;font-size:50px;line-height:1.38;margin-top:60px}
 .sub{font-size:27px;line-height:1.8;margin-top:auto;color:#444a47}
 .en .sub{font-family:var(--latin,"Liberation Serif"),serif;font-size:29px;line-height:1.5}
 .r{width:800px;padding:60px 96px 0 40px}
@@ -26,13 +26,13 @@ h1{font-weight:600;font-size:58px;line-height:1.5;margin-top:64px;letter-spacing
 .back{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px;font-family:var(--ui);font-size:19px;color:var(--moss);font-weight:700}
 </style></head><body></body>
 <script>
-const T={ja:{h:"教科書の無い分野に、<br>自分ひとりのための<br>講座が毎朝届く。",s:"読んで終わりにしない。<br>学んだ概念は、身につくまで<br>問題になって戻ってくる。",
+const T={ja:{h:"関心が分野をまたぐ人に、<br>自分ひとりのための<br>講座が毎朝届く。",s:"読んで終わりにしない。<br>学んだ概念は、身につくまで<br>問題になって戻ってくる。",
 t1:"次の問題",q:"食べられるきのこは見分けられるのに、<br>名前はほとんど知らない人がいます。<br>それを知っている二人が「きのこに詳しい人」<br>と呼べるかで言い合っています。何の争い？",c1:"1　事実",c2:"2　言葉",t2:"答え合わせ",v:"外れです。",a:"この人のことは、二人とも同じに知っています。<br>食い違うのは「詳しい」という言葉だけです。",st:"ここで止まる",b:"次へ",bk:"↻　日を空けて、場面を変えて戻ってくる"},
-en:{h:"A course written<br>for you alone,<br>every morning,<br>where no textbook exists.",s:"It does not end when you finish reading.<br>Each concept comes back as a question<br>until it sticks.",
+en:{h:"For curiosity<br>that crosses fields,<br>a course written for you alone<br>arrives every morning.",s:"It does not end when you finish reading.<br>Each concept comes back as a question<br>until it sticks.",
 t1:"NEXT QUESTION",q:"Someone can pick the good wild mushrooms but knows hardly any names. Two people who both know this argue over “a mushroom expert”. About what?",c1:"1　A fact",c2:"2　A word",t2:"ANSWER CHECK",v:"Miss.",a:"Both know what this person can do. All they are split on is where to use the word.",st:"It stops here",b:"Next",bk:"↻　Comes back days later, in a different scene"}};
 const L=new URLSearchParams(location.search).get('l')||'ja',t=T[L];
 document.body.className=L;if(new URLSearchParams(location.search).get('z'))document.documentElement.style.zoom=.8;
-document.body.innerHTML=`<div class="l"><div class="name">unwritten-textbook</div><h1>${t.h}</h1><div class="sub">${t.s}</div></div>
+document.body.innerHTML=`<div class="l"><div class="name">Unwritten Textbook</div><h1>${t.h}</h1><div class="sub">${t.s}</div></div>
 <div class="r"><div class="page"><div class="tag">${t.t1}</div><div class="q">${t.q}</div><div class="ch sel">${t.c1}</div><div class="ch">${t.c2}</div>
 <div class="tag t2">${t.t2}</div><div class="v">${t.v}</div><div class="a">${t.a}</div>
 <div class="stop"><span class="btn">${t.b}</span><span>${t.st}</span></div><div class="back">${t.bk}</div></div></div>`;

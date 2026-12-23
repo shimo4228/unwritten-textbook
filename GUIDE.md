@@ -71,7 +71,7 @@ Without the night runs, two more do their work by hand after you study: "tidy up
 
 ## What the author studies
 
-It suits fields where you move between a handful of papers and your own questions, more than fields you want to follow down a textbook's table of contents. The author's curriculum currently looks like this.
+It suits an interest that crosses fields, where you move between a handful of papers and your own questions. The author's curriculum currently looks like this.
 
 | Theme | Examples | Lessons taken |
 |---|---|---|
@@ -83,7 +83,7 @@ It suits fields where you move between a handful of papers and your own question
 | Reading formulas | Practice in reading Σ, the conditional bar and expectation as sentences | 9 |
 | Reading interpretability research | Tracing circuits, what models say about themselves | upcoming |
 
-None of these has a single textbook that would do. One lesson and its note can be read in English: [The first sentence decides what a paragraph is about](examples/author/en/F-06.md). Three more are in [examples/author/](examples/author/) in Japanese (conceptual engineering, KL divergence, and a paper-reading lesson), together with the whole curriculum. All 80-odd lessons are in [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) (in Japanese). If you carry themes of about this size, you can start in the same way.
+The themes are joined by the author's own interest. Probability, reading formulas and conceptual engineering are also the ground for reading the Laukkonen papers. One lesson and its note can be read in English: [The first sentence decides what a paragraph is about](examples/author/en/F-06.md). Three more are in [examples/author/](examples/author/) in Japanese (conceptual engineering, KL divergence, and a paper-reading lesson), together with the whole curriculum. All 80-odd lessons are in [commute-learning-notes](https://github.com/shimo4228/commute-learning-notes) (in Japanese). If you carry themes of about this size, you can start in the same way.
 
 ## How it differs from other tools
 

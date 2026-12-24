@@ -8,6 +8,14 @@ Each version has a short English summary under "In English". Steps you must take
 
 ## 未公開
 
+## 0.3.5　2026-12-25
+
+- README のカバーと共有用の画像の朱の丸を、真下から書き始める、円相のような一筆に替えた（もとは assets/cover.html）
+
+In English
+
+- The red circle on the README cover and the sharing image is now a single brush stroke in the manner of an enso, begun at the bottom. Nothing else changes
+
 ## 0.3.4　2026-12-23
 
 - README のカバーと共有用の画像を、講義の画面の表紙と同じ、開いた教科書の絵に替えた（もとは assets/cover.html）

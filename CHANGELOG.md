@@ -8,6 +8,14 @@ Each version has a short English summary under "In English". Steps you must take
 
 ## 未公開
 
+## 0.3.6　2026-12-25
+
+- README のカバーと共有用の画像の朱の丸を、真円で、太く始まって細く終わる形に替えた（もとは assets/cover.html）
+
+In English
+
+- The red circle on the README cover and the sharing image is now a plain circle that starts heavier at the bottom and thins to its end. Nothing else changes
+
 ## 0.3.5　2026-12-25
 
 - README のカバーと共有用の画像の朱の丸を、真下から書き始める、円相のような一筆に替えた（もとは assets/cover.html）

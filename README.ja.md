@@ -3,7 +3,7 @@
 # Unwritten Textbook
 
 <p align="center">
-  <img src="assets/cover.ja.png" width="760" alt="Unwritten Textbook。関心が分野をまたぐ人に、自分ひとりのための講座が毎朝届く。開いた教科書の絵。左のページは書かれ、右のページはまだ白く、間の一枚がめくれかけている。題の Unwritten は途中まで墨が入っている。">
+  <img src="assets/cover.ja.png" width="760" alt="Unwritten Textbook。関心が分野をまたぐ人に、自分ひとりのための講座が毎朝届く。開いた教科書の絵。左のページは書かれ、右のページはまだ白い。題の Unwritten は途中まで墨が入っている。">
 </p>
 
 関心が分野をまたぐ人に、自分ひとりのための講座が毎朝届きます。
